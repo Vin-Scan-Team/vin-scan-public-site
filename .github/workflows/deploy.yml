@@ -52,6 +52,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Build offer PDF
+        run: npm run build:offer-pdf
+
       - name: Verify build output
         run: test -f _site/index.html
 

@@ -7,11 +7,13 @@
     "build": "eleventy",
     "serve": "eleventy --serve",
     "validate": "html-validate \"_site/**/*.html\"",
+    "build:offer-pdf": "node scripts/build-offer-pdf.js",
     "add-client": "node scripts/add-client.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
-    "html-validate": "11.16.2"
+    "html-validate": "11.16.2",
+    "puppeteer": "^25.19.0"
   },
   "engines": {
     "node": ">=22"
