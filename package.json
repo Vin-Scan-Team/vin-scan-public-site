@@ -8,6 +8,7 @@
     "serve": "eleventy --serve",
     "validate": "html-validate \"_site/**/*.html\"",
     "build:offer-pdf": "node scripts/build-offer-pdf.js",
+    "telegram:post": "node scripts/telegram-post.mjs",
     "add-client": "node scripts/add-client.js"
   },
   "devDependencies": {
