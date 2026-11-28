@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+---
+<main class="page_main container" id="main">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="/">Главная</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><span aria-current="page">{{ postTitle }}</span></li>
+      </ol>
+    </nav>
+
+    <article class="section post">
+      <header class="post__head">
+        <time class="post__date" datetime="{{ postDate }}">{{ postDateRu }}</time>
+        <h1 class="post__title">{{ postTitle }}</h1>
+      </header>
+      <div class="post__body{% if side %} post__body--side{% endif %}">
+        <div class="prose post__content">
+{{ content | stripFirstH1 | safe }}
+        </div>
+        {%- if side %}
+        <img class="post__side" src="{{ side }}" alt="" width="900" height="1350" loading="lazy">
+        {%- endif %}
+
+      </div>
+      <p class="post__back"><a class="back-link" href="/blog/">&larr; Все статьи</a></p>
+    </article>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="cta-band__text">
+        <h2 class="cta-band__title" id="cta-title">Хотите так же подбирать запчасти?</h2>
+        <p>Подключите Vin-Scan к своему магазину или автосервису: 14 дней бесплатно.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--light" href="https://lk.vin-scan.ru/cabinet/">Попробовать бесплатно</a>
+        <a class="cta-band__link" href="/pricing/">Тарифы</a>
+      </div>
+    </section>
+
+  </main>

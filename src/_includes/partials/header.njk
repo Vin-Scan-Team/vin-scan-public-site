@@ -15,7 +15,21 @@
     <nav class="nav" id="main-nav" aria-label="Основное меню">
       <ul class="nav__list">
       {%- for item in navigation %}
-        <li class="nav__item"><a class="nav__link" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- if item.children %}
+        <li class="nav__item nav__item--group">
+          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-{{ loop.index }}">
+            {{ item.label }}
+            <svg class="nav__chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav__sub" id="nav-sub-{{ loop.index }}">
+          {%- for child in item.children %}
+            <li><a class="nav__sub-link" href="{{ child.url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.label }}</a></li>
+          {%- endfor %}
+          </ul>
+        </li>
+        {%- else %}
+        <li class="nav__item"><a class="nav__link" href="{{ item.url }}"{% if page.url == item.url or (item.url == '/blog/' and page.url.startsWith('/blog/')) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endif %}
       {%- endfor %}
       </ul>
 
@@ -46,7 +60,7 @@
           </div>
         </div>
 
-        <a href="/contacts/" class="btn btn--primary">Попробовать бесплатно</a>
+        <a href="https://lk.vin-scan.ru/cabinet/" class="btn btn--primary">Войти</a>
       </div>
     </nav>
 

@@ -85,6 +85,66 @@
   text-underline-offset: 0.18em;
 }
 
+/* ===== Выпадающие группы меню ===== */
+.nav__chevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.nav__item--group.is-open .nav__chevron { transform: rotate(180deg); }
+
+.nav__sub {
+  list-style: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  min-width: 220px;
+  padding: 0.5rem;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 110;
+}
+
+/* Невидимый мостик, чтобы меню не закрывалось по пути курсора */
+.nav__sub::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav__item--group:hover .nav__sub,
+.nav__item--group.is-open .nav__sub {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav__sub-link {
+  display: block;
+  padding: 0.625rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  white-space: nowrap;
+  border-radius: 10px;
+}
+.nav__sub-link:hover,
+.nav__sub-link:focus-visible,
+.nav__sub-link[aria-current="page"] {
+  color: var(--primary);
+  text-decoration: none;
+  background: var(--brand-50);
+}
+
 /* ===== Кнопки шапки ===== */
 .header__actions {
   display: flex;
@@ -271,6 +331,23 @@
   .nav__list { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
   .nav__item { border-bottom: 1px solid var(--border); }
   .nav__link { width: 100%; justify-content: space-between; padding: 0.875rem 0; }
+
+  /* В бургер-меню группа раскрывается списком внутри панели */
+  .nav__sub {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 0 0 0.5rem 0.75rem;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav__sub::before { display: none; }
+  .nav__item--group:hover .nav__sub { transform: none; }
+  .nav__item--group.is-open .nav__sub { display: block; transform: none; }
+  .nav__sub-link { padding: 0.625rem 0; }
 
   .header__actions { flex-direction: column; align-items: stretch; }
   .header__actions .btn { width: 100%; }

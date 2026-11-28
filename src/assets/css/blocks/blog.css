@@ -1,0 +1,162 @@
+/* ==========================================================================
+  @@5  БЛОГ: сетка карточек, закреплённая свежая статья, страница статьи
+  Подключается после inner.css (использует .prose, .breadcrumbs, .cta-band)
+  ========================================================================== */
+
+/* ===== Список статей ===== */
+/* Белая панель, в которой лежат крошки и сетка карточек */
+.blog-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+/* Самая свежая статья занимает всю ширину и показана крупнее */
+.blog-card--featured { grid-column: 1 / -1; }
+
+/* Обложка-баннер 4:1, как у ABCP; у свежей статьи чуть выше */
+.blog-card__cover {
+  display: block;
+  aspect-ratio: 4 / 1;
+  background: var(--brand-100);
+  overflow: hidden;
+}
+.blog-card--featured .blog-card__cover { aspect-ratio: 4 / 1; }
+.blog-card__cover img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Заглушка, если рядом с заметкой нет cover.* */
+.blog-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-inverse);
+  background: var(--primary-gradient);
+}
+
+.blog-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem 0.75rem;
+}
+
+.blog-card__title { font-size: 0.9375rem; font-weight: 600; line-height: 1.35; }
+.blog-card__title a { color: var(--text); }
+.blog-card__title a:hover { color: var(--primary); text-decoration: none; }
+
+.blog-card__text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.blog-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.blog-card__date { font-size: 0.875rem; color: var(--text-muted); }
+
+.blog-card__btn { height: 40px; color: var(--text-inverse); background: var(--heading); border-radius: var(--radius-pill); }
+.blog-card__btn:hover { color: var(--text-inverse); background: var(--primary); }
+
+/* ===== Страница статьи ===== */
+.post__head { margin-bottom: 1.5rem; }
+.post__date { display: block; margin-bottom: 0.5rem; font-size: 0.9375rem; color: var(--text-muted); }
+.post__title {
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.post__cover {
+  width: 100%;
+  height: auto;
+  margin-bottom: 2rem;
+  border-radius: var(--radius-md);
+}
+
+
+.post__body--side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26rem;
+  gap: 3rem;
+  align-items: start;
+}
+.post__side {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.post__content { max-width: none; font-size: 1.0625rem; line-height: 1.7; }
+.post__content h2 { margin-top: 2rem; font-size: 1.625rem; font-weight: 800; line-height: 1.25; }
+.post__content img { height: auto; border-radius: var(--radius-sm); }
+.post__content a { text-decoration: underline; }
+.post__content blockquote {
+  padding-left: 1rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--primary-border);
+}
+.post__content code { padding: 0.1em 0.35em; background: var(--brand-50); border-radius: 6px; }
+.post__content pre { padding: 1rem; overflow-x: auto; background: var(--brand-50); border-radius: var(--radius-sm); }
+.post__content pre code { padding: 0; background: none; }
+.post__content table { width: 100%; border-collapse: collapse; }
+.post__content th,
+.post__content td { padding: 0.5rem 0.75rem; text-align: left; border: 1px solid var(--border); }
+
+.post__back { margin-top: 2.5rem; }
+
+/* ===== Адаптив ===== */
+@media (max-width: 900px) {
+  .post__body--side { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .post__side { max-width: 26rem; }
+}
+
+@media (max-width: 900px) {
+  .blog-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .blog-panel { padding: 0.75rem; }
+  .blog-card__cover { aspect-ratio: 2 / 1; }
+  .blog-card__btn { padding: 0 1rem; }
+}

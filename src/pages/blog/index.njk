@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+permalink: /blog/
+lastmod: "2026-11-28"
+title: "Блог Vin-Scan: новости сервиса и подбор запчастей по VIN"
+description: "Новости Vin-Scan, разборы кейсов и советы магазинам и автосервисам по подбору запчастей по VIN и фото СТС."
+ogImageAlt: "Блог Vin-Scan"
+---
+  <main class="page_main container" id="main">
+
+    <div class="blog-panel">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="/">Главная</a></li>
+        <li><span aria-current="page">Блог</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="visually-hidden">Блог Vin-Scan</h1>
+
+{%- set posts = collections.posts %}
+{%- if posts.length %}
+    <div class="blog-grid">
+    {%- for post in posts %}
+      {%- set featured = loop.first %}
+      <article class="blog-card{% if featured %} blog-card--featured{% endif %}">
+        <a class="blog-card__cover" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+          {%- if post.data.cover %}
+          <img src="{{ post.data.cover }}" alt="" loading="{% if featured %}eager{% else %}lazy{% endif %}">
+          {%- else %}
+          <span class="blog-card__placeholder">{{ post.data.postTitle }}</span>
+          {%- endif %}
+        </a>
+        <div class="blog-card__body">
+          <h2 class="blog-card__title"><a href="{{ post.url }}">{{ post.data.postTitle }}</a></h2>
+          <p class="blog-card__text">{{ post.data.description }}</p>
+          <div class="blog-card__footer">
+            <time class="blog-card__date" datetime="{{ post.data.postDate }}">{{ post.data.postDateRu }}</time>
+            <a class="btn blog-card__btn" href="{{ post.url }}" aria-label="Читать: {{ post.data.postTitle }}">Читать</a>
+          </div>
+        </div>
+      </article>
+    {%- endfor %}
+    </div>
+{%- else %}
+    <section class="section">
+      <p class="section__text">Здесь скоро появятся первые статьи.</p>
+    </section>
+{%- endif %}
+
+    </div>
+
+  </main>

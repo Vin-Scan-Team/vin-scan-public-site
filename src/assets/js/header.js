@@ -33,6 +33,38 @@
   const burger = document.querySelector('.header__burger');
   const nav = document.getElementById('main-nav');
 
+  // Выпадающие группы меню: клик/Enter открывает, клик снаружи и Escape закрывают
+  const groups = document.querySelectorAll('.nav__item--group');
+  const setGroup = (group, open) => {
+    group.classList.toggle('is-open', open);
+    const toggle = group.querySelector('.nav__toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', String(open));
+  };
+  const closeGroups = (except) => {
+    groups.forEach((group) => {
+      if (group !== except) setGroup(group, false);
+    });
+  };
+
+  groups.forEach((group) => {
+    const toggle = group.querySelector('.nav__toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !group.classList.contains('is-open');
+      closeGroups(group);
+      setGroup(group, willOpen);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav__item--group')) closeGroups();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeGroups();
+  });
+
   if (!burger || !nav) return;
 
   const closeMobileNav = () => {
