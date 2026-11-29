@@ -21,8 +21,17 @@ document.addEventListener('DOMContentLoaded', () => {
     city: 'Город',
     contact: 'Телефон или Telegram',
     volume: 'Запросов на подбор в день',
-    channel: 'Где общаются с клиентами'
+    channel: 'Где общаются с клиентами',
+    pack: 'Интересующий пакет'
   };
+
+  // Предвыбор пакета по ссылке /contacts/?pack=extended#apply
+  const packSelect = form.querySelector('select[name="pack"]');
+  if (packSelect) {
+    const wanted = new URLSearchParams(window.location.search).get('pack');
+    const option = wanted && Array.from(packSelect.options).find((o) => o.dataset.id === wanted);
+    if (option) packSelect.value = option.value;
+  }
 
   const say = (msg, ok) => {
     status.textContent = msg;
@@ -109,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
           '&body=' + encodeURIComponent(body);
         say('Открыли письмо с вашими данными. Если почта не открылась, напишите на ' + form.dataset.mailto + '.', true);
       }
-      if (window.ym) window.ym(113576256, 'reachGoal', 'pilot_form_submit');
+      if (window.ym) window.ym(113576256, 'reachGoal', 'pilot_form_submit', { pack: data.pack || '' });
     } catch (err) {
       say('Не удалось отправить заявку. Напишите нам на почту или в Telegram.', false);
     } finally {
