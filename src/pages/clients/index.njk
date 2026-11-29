@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-lastmod: "2026-11-18"
+lastmod: "2026-11-29"
 title: "Наши клиенты: магазины и автосервисы с Vin-Scan"
 description: "Автомагазины и автосервисы на ABCP, которые подбирают запчасти по VIN и фото СТС с Vin-Scan. Логотипы, города, отзывы и ссылки на сайты."
 ogImageAlt: "Наши клиенты: магазины и автосервисы с Vin-Scan"
@@ -48,6 +48,26 @@ jsFiles:
       <div class="section__head">
         <span class="section__eyebrow">Кто с нами</span>
         <h2 class="section__title" id="clients-title">Магазины и автосервисы с Vin-Scan</h2>
+      </div>
+
+      <div class="clients-marquee">
+      {%- for dir in ["ltr", "rtl"] %}
+        <div class="clients-marquee__row clients-marquee__row--{{ dir }}">
+          <ul class="clients-marquee__track">
+          {%- for copy in [0, 1] %}
+            {%- for client in (clients | reverse if dir == "rtl" else clients) %}
+            <li class="clients-marquee__card"{% if copy == 1 %} aria-hidden="true"{% endif %}>
+              <span class="clients-marquee__logo">{{ logo(client, true) }}</span>
+              <span class="clients-marquee__name">{{ client.name }}</span>
+              {%- if client.city %}
+              <span class="clients-marquee__city">{{ client.city }}</span>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          {%- endfor %}
+          </ul>
+        </div>
+      {%- endfor %}
       </div>
 
       <ul class="clients-grid">

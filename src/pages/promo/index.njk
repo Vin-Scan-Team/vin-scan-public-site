@@ -88,21 +88,36 @@ jsonld: |
         <p class="section__text">Вы платите две абонентские платы выбранного тарифа. <br> SEO-настройка входит в эту сумму и отдельно не оплачивается.</p>
       </div>
 
-      <ul class="audience">
-        <li class="steps__item">
-          <h3 class="steps__title">«Старт»</h3>
-          <p class="steps__text">5 000 + 5 000 = 10 000 ₽ за 2 месяца. Подходит магазинам с небольшой посещаемостью.</p>
-                    <div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div>
+      <ul class="promo-packs promo-packs--plans">
+        <li class="promo-packs__card">
+          <h3 class="promo-packs__name">«Старт»</h3>
+          <p class="promo-packs__audience">Для магазинов с небольшой посещаемостью.</p>
+          <p class="promo-packs__scope">5 000 + 5 000 ₽</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">10 000 ₽</span><span class="promo-packs__note">за оба месяца</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
+          </div>
         </li>
-        <li class="steps__item">
-          <h3 class="steps__title">«Бизнес»</h3>
-          <p class="steps__text">10 000 + 10 000 = 20 000 ₽ за 2 месяца.</p>
-                    <div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div>
+        <li class="promo-packs__card promo-packs__card--accent">
+          <h3 class="promo-packs__name">«Бизнес»</h3>
+          <p class="promo-packs__audience">Для магазинов со средним потоком запросов.</p>
+          <p class="promo-packs__scope">10 000 + 10 000 ₽</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">20 000 ₽</span><span class="promo-packs__note">за оба месяца</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
+          </div>
         </li>
-        <li class="steps__item">
-          <h3 class="steps__title">«Профи»</h3>
-          <p class="steps__text">15 000 + 15 000 = 30 000 ₽ за 2 месяца.</p>
-                    <div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div>
+        <li class="promo-packs__card">
+          <h3 class="promo-packs__name">«Профи»</h3>
+          <p class="promo-packs__audience">Для магазинов с большим потоком запросов.</p>
+          <p class="promo-packs__scope">15 000 + 15 000 ₽</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">30 000 ₽</span><span class="promo-packs__note">за оба месяца</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
+          </div>
         </li>
       </ul>
 
@@ -125,6 +140,11 @@ jsonld: |
           <h3 class="promo-packs__name">{{ pack.name }}</h3>
           <p class="promo-packs__audience">{{ pack.audience }}</p>
           <p class="promo-packs__scope">{{ pack.pages | capitalize }}<br>{{ pack.products }}</p>
+          <ul class="promo-packs__features">
+            {%- for f in pack.features %}
+            <li><svg class="promo-packs__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>src/pages/promo/index.njk</li>
+            {%- endfor %}
+          </ul>
           <p class="promo-packs__term">Срок: {{ pack.term }}</p>
           <p class="promo-packs__price"><span class="promo-packs__amount">{{ pack.price }}</span><span class="promo-packs__note">{{ pack.priceNote }}</span></p>
           <div class="promo-packs__pair">
