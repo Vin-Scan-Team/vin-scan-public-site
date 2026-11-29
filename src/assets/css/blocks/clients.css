@@ -34,7 +34,21 @@
   animation: clients-marquee-rtl 60s linear infinite;
 }
 .clients-marquee__row--ltr .clients-marquee__track { animation-name: clients-marquee-ltr; }
-.clients-marquee__row:hover .clients-marquee__track { animation-play-state: paused; }
+.clients-marquee__row:hover .clients-marquee__track,
+.clients-marquee__row:focus-within .clients-marquee__track { animation-play-state: paused; }
+
+.clients-marquee__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+a.clients-marquee__link:hover { color: inherit; text-decoration: none; }
+a.clients-marquee__link:hover .clients-marquee__name { color: var(--primary); }
+a.clients-marquee__link:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: var(--radius-md); }
 
 .clients-marquee__card {
   display: flex;

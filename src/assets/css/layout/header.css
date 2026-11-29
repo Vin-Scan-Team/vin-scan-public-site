@@ -95,6 +95,7 @@
 .nav__link:hover,
 .nav__link:focus-visible {
   color: var(--primary-hover);
+  text-decoration: none;
 }
 .nav__link:hover .nav__text,
 .nav__link:focus-visible .nav__text {
