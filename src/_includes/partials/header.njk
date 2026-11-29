@@ -28,7 +28,7 @@
           </ul>
         </li>
         {%- else %}
-        <li class="nav__item"><a class="nav__link" href="{{ item.url }}"{% if page.url == item.url or (item.url == '/blog/' and page.url.startsWith('/blog/')) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        <li class="nav__item"><a class="nav__link" href="{{ item.url }}"{% if page.url == item.url or (item.url == '/blog/' and page.url.startsWith('/blog/')) %} aria-current="page"{% endif %}>{{ item.label }}{% if item.badge %} <span class="nav__badge">{{ item.badge }}</span>{% endif %}</a></li>
         {%- endif %}
       {%- endfor %}
       </ul>

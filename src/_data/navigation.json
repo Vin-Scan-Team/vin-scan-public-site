@@ -1,18 +1,14 @@
 [
-  {
-    "label": "Продукт",
-    "children": [
-      { "url": "/how/", "label": "Как это работает" },
-      { "url": "/pricing/", "label": "Тарифы" },
-      { "url": "/promo/", "label": "Акция" }
-    ]
-  },
-  { "url": "/clients/", "label": "Клиенты" },
+  { "url": "/how/", "label": "Как это работает" },
+  { "url": "/pricing/", "label": "Тарифы" },
+  { "url": "/promo/", "label": "Акция", "badge": "до 21.01" },
+  { "url": "/clients/", "label": "Наши клиенты" },
   {
     "label": "Помощь",
     "children": [
       { "url": "/faq/", "label": "Вопросы и ответы" },
-      { "url": "/contacts/", "label": "Контакты" }
+      { "url": "/contacts/", "label": "Контакты" },
+      { "url": "/offer/", "label": "Оферта" }
     ]
   },
   { "url": "/blog/", "label": "Блог" }
