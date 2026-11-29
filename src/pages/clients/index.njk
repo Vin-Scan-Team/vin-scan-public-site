@@ -69,25 +69,6 @@ jsFiles:
         </div>
       {%- endfor %}
       </div>
-
-      <ul class="clients-grid">
-      {%- for client in clients %}
-        <li class="client-card">
-          {%- if client.url %}
-          <a class="client-card__logo" href="{{ client.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ client.name }}: сайт (откроется в новой вкладке)">{{ logo(client, loop.index > 8) }}</a>
-          {%- else %}
-          <span class="client-card__logo">{{ logo(client, loop.index > 8) }}</span>
-          {%- endif %}
-          <h3 class="client-card__name">{{ client.name }}</h3>
-          {%- if client.city %}
-          <p class="client-card__city">{{ client.city }}</p>
-          {%- endif %}
-          {%- if client.review %}
-          <blockquote class="client-card__review"><p>{{ client.review }}</p></blockquote>
-          {%- endif %}
-        </li>
-      {%- endfor %}
-      </ul>
     </section>
 
     <section class="cta-band" aria-labelledby="cta-title">
