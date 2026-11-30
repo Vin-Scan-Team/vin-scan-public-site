@@ -11,6 +11,7 @@ module.exports = function (eleventyConfig) {
   // Картинки заметок блога копируются рядом с их index.md
   eleventyConfig.addPassthroughCopy("src/pages/blog/**/*.{png,jpg,jpeg,webp,avif,gif,svg}");
   eleventyConfig.ignores.add("src/pages/blog/README.md");
+  eleventyConfig.ignores.add("src/pages/offer/offer.md");
 
   // Статьи блога: свежие первыми (дата берётся из имени папки)
   eleventyConfig.addCollection("posts", (api) =>

@@ -133,6 +133,17 @@ jsonld: |
       </select>
     </div>
 
+    <fieldset class="field field--pack">
+      <legend>SEO-настройка сайта</legend>
+      <label for="f-pack">Интересующий пакет</label>
+      <select id="f-pack" name="pack">
+        <option value="Не нужен" selected>Не нужен</option>
+        {%- for p in seoPacks %}
+        <option value="{{ p.formLabel }}" data-id="{{ p.id }}">{{ p.formLabel }}</option>
+        {%- endfor %}
+      </select>
+    </fieldset>
+
     <fieldset class="field field--group">
       <legend>Где общаетесь с клиентами <span class="field__hint">можно выбрать несколько</span></legend>
 

@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-lastmod: "2026-11-18"
+lastmod: "2026-11-29"
 title: "Наши клиенты: магазины и автосервисы с Vin-Scan"
 description: "Автомагазины и автосервисы на ABCP, которые подбирают запчасти по VIN и фото СТС с Vin-Scan. Логотипы, города, отзывы и ссылки на сайты."
 ogImageAlt: "Наши клиенты: магазины и автосервисы с Vin-Scan"
@@ -50,30 +50,41 @@ jsFiles:
         <h2 class="section__title" id="clients-title">Магазины и автосервисы с Vin-Scan</h2>
       </div>
 
-      <ul class="clients-grid">
-      {%- for client in clients %}
-        <li class="client-card">
-          {%- if client.url %}
-          <a class="client-card__logo" href="{{ client.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ client.name }}: сайт (откроется в новой вкладке)">{{ logo(client, loop.index > 8) }}</a>
-          {%- else %}
-          <span class="client-card__logo">{{ logo(client, loop.index > 8) }}</span>
-          {%- endif %}
-          <h3 class="client-card__name">{{ client.name }}</h3>
-          {%- if client.city %}
-          <p class="client-card__city">{{ client.city }}</p>
-          {%- endif %}
-          {%- if client.review %}
-          <blockquote class="client-card__review"><p>{{ client.review }}</p></blockquote>
-          {%- endif %}
-        </li>
+      <div class="clients-marquee">
+      {%- for dir in ["ltr", "rtl"] %}
+        <div class="clients-marquee__row clients-marquee__row--{{ dir }}">
+          <ul class="clients-marquee__track">
+          {%- for copy in [0, 1] %}
+            {%- for client in (clients | reverse if dir == "rtl" else clients) %}
+            <li class="clients-marquee__card"{% if copy == 1 %} aria-hidden="true"{% endif %}>
+              {%- if client.url %}
+              <a class="clients-marquee__link" href="{{ client.url }}" target="_blank" rel="noopener noreferrer"{% if copy == 1 %} tabindex="-1"{% else %} aria-label="{{ client.name }}: сайт (откроется в новой вкладке)"{% endif %}>
+              {%- else %}
+              <span class="clients-marquee__link">
+              {%- endif %}
+              <span class="clients-marquee__logo">{{ logo(client, true) }}</span>
+              <span class="clients-marquee__name">{{ client.name }}</span>
+              {%- if client.city %}
+              <span class="clients-marquee__city">{{ client.city }}</span>
+              {%- endif %}
+              {%- if client.url %}
+              </a>
+              {%- else %}
+              </span>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          {%- endfor %}
+          </ul>
+        </div>
       {%- endfor %}
-      </ul>
+      </div>
     </section>
 
     <section class="cta-band" aria-labelledby="cta-title">
       <div class="cta-band__text">
         <h2 class="cta-band__title" id="cta-title">Подключите Vin-Scan к своему магазину</h2>
-        <p>Пробный период 14 дней бесплатно. Подключаем за 1 рабочий день.</p>
+        <p>Пробный период 14 дней бесплатно. Подключаем за 1&nbsp;рабочий&nbsp;день.</p>
       </div>
       <div class="cta-band__actions">
         <a class="btn btn--light" href="https://lk.vin-scan.ru/cabinet/">Попробовать бесплатно</a>

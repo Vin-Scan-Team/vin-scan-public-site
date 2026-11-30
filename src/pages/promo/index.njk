@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-lastmod: "2026-11-20"
+lastmod: "2026-11-29"
 title: "Акция Vin-Scan: чат на 2 месяца и SEO-настройка сайта в подарок"
 description: "Подключите Vin-Scan на 2 месяца и получите техническую SEO-настройку до 150 страниц и 2 000 карточек товаров бесплатно. Акция с 21 ноября 2026 по 21 января 2027. Если за 2 месяца придёт меньше 20 заявок, третий месяц стоит 1 ₽."
 ogDescription: "Чат Vin-Scan на 2 месяца от 10 000 ₽ и SEO-настройка сайта на ABCP в подарок: до 150 страниц и до 2 000 карточек. Третий месяц за 1 ₽, если заявок меньше 20."
@@ -11,6 +11,7 @@ cssFiles:
   - blocks/page.css
   - blocks/blocks.css
   - blocks/inner.css
+  - blocks/promo-packs.css
   - layout/footer.css
   - components/cookie.css
 jsFiles:
@@ -18,6 +19,7 @@ jsFiles:
   - consent
   - metrika
   - status
+  - promo
 jsonld: |
   {
     "@context": "https://schema.org",
@@ -27,7 +29,7 @@ jsonld: |
         "@id": "https://vin-scan.ru/promo/#webpage",
         "url": "https://vin-scan.ru/promo/",
         "name": "Акция Vin-Scan: чат на 2 месяца и SEO-настройка сайта в подарок",
-        "description": "Подключите Vin-Scan на 2 месяца и получите техническую SEO-настройку до 150 страниц и 2 000 карточек товаров бесплатно.",
+        "description": "Подключите Vin-Scan на 2 месяца и получите техническую SEO-настройку до 150 страниц и 2 000 карточек товаров бесплатно. Отдельно SEO-пакеты для сайтов на ABCP: Расширенный (до 300 страниц и 10 000 карточек) за 5 000 ₽, Максимальный (до 1 000 страниц и 200 000 карточек) за 10 000 ₽.",
         "inLanguage": "ru",
         "isPartOf": { "@id": "https://vin-scan.ru/#website" },
         "breadcrumb": { "@id": "https://vin-scan.ru/promo/#breadcrumb" }
@@ -64,7 +66,7 @@ jsonld: |
       </ol>
     </nav>
 
-    <section class="section page-hero" aria-labelledby="page-title">
+    <section class="section page-hero page-hero--media" aria-labelledby="page-title">
       <div class="page-hero__content">
         <span class="section__eyebrow">Акция до 21 января 2027</span>
         <h1 class="page-hero__title" id="page-title">Чат Vin-Scan на 2 месяца и SEO-настройка сайта в подарок</h1>
@@ -73,10 +75,13 @@ jsonld: |
           На тарифе «Старт» это 10 000 ₽ за оба месяца.
         </p>
         <div class="page-hero__actions">
-          <a class="btn btn--primary" href="/contacts/">Участвовать в акции</a>
-          <a class="btn btn--outline" href="#terms">Условия акции</a>
+          <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Участвовать в акции</a>
+          <a class="btn btn--outline" href="#seo-packs">Смотреть SEO-пакеты</a>
         </div>
       </div>
+      <figure class="page-hero__figure">
+        <img src="/img/promo/promo-hero.webp" srcset="/img/promo/promo-hero-600.webp 600w, /img/promo/promo-hero.webp 1200w" sizes="(max-width: 1180px) 360px, 360px" width="1200" height="782" alt="Подарочная коробка, ноутбук и чат Vin-Scan" fetchpriority="high">
+      </figure>
     </section>
 
     <section class="section" id="price" aria-labelledby="price-title">
@@ -86,39 +91,91 @@ jsonld: |
         <p class="section__text">Вы платите две абонентские платы выбранного тарифа. <br> SEO-настройка входит в эту сумму и отдельно не оплачивается.</p>
       </div>
 
-      <ul class="audience">
-        <li class="steps__item">
-          <h3 class="steps__title">«Старт»</h3>
-          <p class="steps__text">5 000 + 5 000 = 10 000 ₽ за 2 месяца. Подходит магазинам с небольшой посещаемостью.</p>
+      <ul class="promo-packs promo-packs--plans">
+        <li class="promo-packs__card">
+          <h3 class="promo-packs__name">«Старт»</h3>
+          <p class="promo-packs__audience">Для магазинов с небольшой посещаемостью.</p>
+          <p class="promo-packs__scope">5 000 + 5 000 ₽</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">10 000 ₽</span><span class="promo-packs__note">за оба месяца</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
+          </div>
         </li>
-        <li class="steps__item">
-          <h3 class="steps__title">«Бизнес»</h3>
-          <p class="steps__text">10 000 + 10 000 = 20 000 ₽ за 2 месяца.</p>
+        <li class="promo-packs__card promo-packs__card--accent">
+          <h3 class="promo-packs__name">«Бизнес»</h3>
+          <p class="promo-packs__audience">Для магазинов со средним потоком запросов.</p>
+          <p class="promo-packs__scope">10 000 + 10 000 ₽</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">20 000 ₽</span><span class="promo-packs__note">за оба месяца</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
+          </div>
         </li>
-        <li class="steps__item">
-          <h3 class="steps__title">«Профи»</h3>
-          <p class="steps__text">15 000 + 15 000 = 30 000 ₽ за 2 месяца.</p>
+        <li class="promo-packs__card">
+          <h3 class="promo-packs__name">«Профи»</h3>
+          <p class="promo-packs__audience">Для магазинов с большим потоком запросов.</p>
+          <p class="promo-packs__scope">15 000 + 15 000 ₽</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">30 000 ₽</span><span class="promo-packs__note">за оба месяца</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
+          </div>
         </li>
       </ul>
 
       <p class="section__foot">Лимиты заявок и подборов каждого тарифа смотрите <a href="/pricing/#plans">на странице тарифов</a>.</p>
     </section>
 
+    <section class="section" id="seo-packs" aria-labelledby="seo-packs-title">
+      <div class="section__head">
+        <span class="section__eyebrow">SEO-пакеты</span>
+        <h2 class="section__title" id="seo-packs-title">SEO-настройка сайта: три пакета</h2>
+        <p class="section__text">Для сайтов на платформе ABCP. Базовый пакет уже включён в <a href="#price">акцию</a>, Расширенный и Максимальный можно купить и без неё.</p>
+      </div>
+
+      <ul class="promo-packs">
+      {%- for pack in seoPacks %}
+        <li class="promo-packs__card{% if pack.badge == 'Хит' %} promo-packs__card--accent{% endif %}">
+          {%- if pack.badge %}
+          <span class="promo-packs__badge">{{ pack.badge }}</span>
+          {%- endif %}
+          <h3 class="promo-packs__name">{{ pack.name }}</h3>
+          <p class="promo-packs__audience">{{ pack.audience }}</p>
+          <p class="promo-packs__scope">{{ pack.pages | capitalize }}<br>{{ pack.products }}</p>
+          <ul class="promo-packs__features">
+            {%- for f in pack.features %}
+            <li><svg class="promo-packs__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ f }}</li>
+            {%- endfor %}
+          </ul>
+          <p class="promo-packs__term">Срок: {{ pack.term }}</p>
+          <p class="promo-packs__price"><span class="promo-packs__amount">{{ pack.price }}</span><span class="promo-packs__note">{{ pack.priceNote }}</span></p>
+          <div class="promo-packs__pair">
+            <a class="btn btn--primary" href="/contacts/?pack={{ pack.id }}#apply" data-goal="promo_pack_click" data-pack="{{ pack.id }}">{{ pack.cta.primary }}</a>
+            <a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click" data-pack="{{ pack.id }}">{{ pack.cta.secondary }}</a>
+          </div>
+        </li>
+      {%- endfor %}
+      </ul>
+
+      <p class="promo-packs__notes">Динамические страницы подбора по прайс-листам поставщиков в объём не входят. Состав работ одинаков для всех пакетов и описан ниже.</p>
+    </section>
+
     <section class="section" id="seo" aria-labelledby="seo-title">
       <div class="section__head">
-        <span class="section__eyebrow">Подарок</span>
+        <span class="section__eyebrow">Состав работ</span>
         <h2 class="section__title" id="seo-title">Что входит в SEO-настройку</h2>
         <p class="section__text">Мы настраиваем сайт на платформе ABCP по шаблонам и скриптами, поэтому делаем это для всех страниц и карточек сразу.</p>
       </div>
 
       <ul class="audience">
         <li class="steps__item">
-          <h3 class="steps__title">До 150 страниц</h3>
-          <p class="steps__text">Разделы, категории и служебные страницы получают заголовки Title, описания Description и заголовки H1.</p>
+          <h3 class="steps__title">Страницы</h3>
+          <p class="steps__text">В объёме пакета: разделы, категории и служебные страницы получают заголовки Title, описания Description и заголовки H1.</p>
         </li>
         <li class="steps__item">
-          <h3 class="steps__title">До 2 000 карточек</h3>
-          <p class="steps__text">Карточки товаров получают те же мета-теги по единому шаблону с названием, артикулом и маркой.</p>
+          <h3 class="steps__title">Карточки товаров</h3>
+          <p class="steps__text">В объёме пакета: карточки товаров получают те же мета-теги по единому шаблону с названием, артикулом и маркой.</p>
         </li>
         <li class="steps__item">
           <h3 class="steps__title">Индексация</h3>
@@ -134,8 +191,8 @@ jsonld: |
         </li>
         <li class="steps__item steps__item--accent">
           <h3 class="steps__title">Сроки</h3>
-          <p class="steps__text">До 7 рабочих дней после того, как вы передали доступы к сайту и аккаунтам аналитики.</p>
-          <a class="btn btn--light trial__btn" href="/contacts/">Оставить заявку</a>
+          <p class="steps__text">До 7 рабочих дней (Максимальный пакет — до 14) после того, как вы передали доступы к сайту и аккаунтам аналитики.</p>
+          <a class="btn btn--light trial__btn" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
         </li>
       </ul>
     </section>
@@ -188,7 +245,7 @@ jsonld: |
         </li>
         <li class="steps__item">
           <h3 class="steps__title">Если вы решите уйти раньше</h3>
-          <p class="steps__text">Стоимость выполненной SEO-настройки составляет 10 000 ₽ и удерживается из оплаченной суммы. Остальное считаем по условиям оферты.</p>
+          <p class="steps__text">Из оплаченной суммы удерживается стоимость фактически выполненных работ по действующему пакету. Остальное считаем по условиям оферты.</p>
         </li>
         <li class="steps__item">
           <h3 class="steps__title">Чего мы не обещаем</h3>
@@ -208,7 +265,7 @@ jsonld: |
         <li><a href="/pricing/">Тарифы и пробный период</a></li>
         <li><a href="/how/">Как это работает</a></li>
         <li><a href="/faq/">Вопросы и ответы</a></li>
-        <li><a href="/offer/">Публичная оферта</a></li>
+        <li><a href="/offer/#a3">Оферта, Приложение № 3</a></li>
       </ul>
     </section>
 
@@ -218,8 +275,8 @@ jsonld: |
         <p>Напишите, что хотите участвовать в акции. Мы ответим в течение одного рабочего дня и подключим чат.</p>
       </div>
       <div class="cta-band__actions">
-        <a class="btn btn--light" href="/contacts/">Оставить заявку</a>
-        <a class="cta-band__link" href="/faq/">Вопросы и ответы</a>
+        <a class="btn btn--light" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a>
+        <a class="cta-band__link" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a>
       </div>
     </section>
 

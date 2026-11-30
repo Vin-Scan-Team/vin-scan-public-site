@@ -78,9 +78,27 @@
   cursor: pointer;
   white-space: nowrap;
 }
+.nav__badge {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary-hover);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-hover);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .nav__link:hover,
 .nav__link:focus-visible {
   color: var(--primary-hover);
+  text-decoration: none;
+}
+.nav__link:hover .nav__text,
+.nav__link:focus-visible .nav__text {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

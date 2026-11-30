@@ -11,6 +11,7 @@ cssFiles:
   - blocks/page.css
   - blocks/blocks.css
   - blocks/inner.css
+  - blocks/promo-packs.css
   - layout/footer.css
   - components/cookie.css
 jsFiles:
@@ -18,6 +19,7 @@ jsFiles:
   - consent
   - metrika
   - status
+  - promo
 jsonld: |
   {
     "@context": "https://schema.org",
@@ -160,9 +162,9 @@ jsonld: |
             </tr>
             <tr>
               <th scope="row"><span class="visually-hidden">Выбрать тариф</span></th>
-              <td><a class="btn btn--outline" href="https://lk.vin-scan.ru/cabinet/">Выбрать</a></td>
-              <td><a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/">Выбрать</a></td>
-              <td><a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/">Выбрать</a></td>
+              <td><div class="promo-packs__pair"><a class="btn btn--outline" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
+              <td><div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
+              <td><div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
             </tr>
           </tbody>
         </table>
