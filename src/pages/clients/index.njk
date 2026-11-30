@@ -15,11 +15,12 @@ cssFiles:
   - components/cookie.css
 jsFiles:
   - header
+  - partners-marquee
   - consent
   - metrika
   - status
 ---
-{% from "partials/client-logo.njk" import logo %}
+{% from "partials/client-logo.njk" import partner %}
   <main class="page_main container" id="main">
 
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -50,34 +51,17 @@ jsFiles:
         <h2 class="section__title" id="clients-title">Магазины и автосервисы с Vin-Scan</h2>
       </div>
 
-      <div class="clients-marquee">
-      {%- for dir in ["ltr", "rtl"] %}
-        <div class="clients-marquee__row clients-marquee__row--{{ dir }}">
-          <ul class="clients-marquee__track">
-          {%- for copy in [0, 1] %}
-            {%- for client in (clients | reverse if dir == "rtl" else clients) %}
-            <li class="clients-marquee__card"{% if copy == 1 %} aria-hidden="true"{% endif %}>
-              {%- if client.url %}
-              <a class="clients-marquee__link" href="{{ client.url }}" target="_blank" rel="noopener noreferrer"{% if copy == 1 %} tabindex="-1"{% else %} aria-label="{{ client.name }}: сайт (откроется в новой вкладке)"{% endif %}>
-              {%- else %}
-              <span class="clients-marquee__link">
-              {%- endif %}
-              <span class="clients-marquee__logo">{{ logo(client, true) }}</span>
-              <span class="clients-marquee__name">{{ client.name }}</span>
-              {%- if client.city %}
-              <span class="clients-marquee__city">{{ client.city }}</span>
-              {%- endif %}
-              {%- if client.url %}
-              </a>
-              {%- else %}
-              </span>
-              {%- endif %}
-            </li>
-            {%- endfor %}
-          {%- endfor %}
-          </ul>
-        </div>
-      {%- endfor %}
+      <div class="partners-block">
+        <ul class="partners" data-direction="left" aria-label="Наши клиенты">
+        {%- for client in clients %}{% if loop.index0 % 2 == 0 %}
+          {{ partner(client) }}
+        {%- endif %}{% endfor %}
+        </ul>
+        <ul class="partners" data-direction="right" aria-label="Наши клиенты, продолжение">
+        {%- for client in clients %}{% if loop.index0 % 2 == 1 %}
+          {{ partner(client) }}
+        {%- endif %}{% endfor %}
+        </ul>
       </div>
     </section>
 
