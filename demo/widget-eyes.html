@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эскиз: сквиркл-фаб Vin-Scan</title>
+<style>
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eaf1f6;
+    color: #263b50;
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+  }
+  h1 { color: #263b50; }
+  .note { max-width: 600px; color: #5b6670; }
+  .row { display: flex; flex-wrap: wrap; gap: 3rem; align-items: flex-end; margin: 2rem 0; }
+  .cell { text-align: center; }
+  .caption { margin-top: 0.75rem; font-size: 0.9rem; color: #5b6670; max-width: 230px; }
+
+  /* Палитра виджета: --a/#1d5fd1, ховер --a2/#174fb0, светлая --al/#eef3fd.
+     Плоский стиль админки: без свечения, тень как у текущего .launcher */
+  .face {
+    --face-bg: #1d5fd1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: var(--face-bg);
+    border-radius: 36%;
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.25);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+    margin: 0 auto;
+  }
+  .face:hover { --face-bg: #174fb0; transform: scale(1.06); }
+
+  /* Большой: окно чата, пустые состояния */
+  .face--lg { width: 160px; height: 160px; border-radius: 32%; }
+
+  /* Хвостик: бабл, как у иконки мессенджера */
+  .face--tail::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: -1px;
+    border-left: 11px solid transparent;
+    border-top: 13px solid var(--face-bg);
+    transition: border-top-color 0.15s ease;
+  }
+  .face--tail--lg::after {
+    right: 12px;
+    bottom: -4px;
+    border-left: 28px solid transparent;
+    border-top: 34px solid var(--face-bg);
+  }
+
+  .eyes {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    gap: 9px;
+    transform: translate(-50%, -55%);
+  }
+  .face--lg .eyes { gap: 20px; }
+  .eye {
+    width: 9px;
+    height: 17px;
+    border-radius: 5px;
+    background: #fff;
+    transition: transform 0.15s ease-out;
+  }
+  .face--lg .eye { width: 20px; height: 38px; border-radius: 11px; }
+  .is-blink .eye { transform: scaleY(0.08); }
+  .is-wide .eye { transform: scaleY(1.18); }
+  .is-blink.is-wide .eye { transform: scaleY(0.08); }
+
+  /* Референс для сравнения: тёмный бабл с кавычками (без глаз) */
+  .quote {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    background: #111827;
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.25);
+  }
+  .quote::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: -1px;
+    border-left: 11px solid transparent;
+    border-top: 13px solid #111827;
+  }
+  .quote-mark {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 13px;
+    margin-top: 21px;
+    background: #fff;
+    border-radius: 3px;
+  }
+  .quote-mark + .quote-mark { margin-left: 6px; }
+  .quote-mark::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid #fff;
+  }
+</style>
+</head>
+<body>
+<h1>Сквиркл-фаб: плоский, в цветах админки</h1>
+<p class="note">Убрал неон и объёмный градиент: сплошная заливка #1d5fd1, ховер #174fb0, тень как у текущего лаунчера. Глаза следят за курсором только рядом, в покое блуждают и моргают.</p>
+
+<div class="row">
+  <div class="cell">
+    <div class="face" data-face data-max="5">
+      <div class="eyes">
+        <span class="eye"></span>
+        <span class="eye"></span>
+      </div>
+    </div>
+    <p class="caption">Сквиркл-фаб, как выбрали</p>
+  </div>
+
+  <div class="cell">
+    <div class="face face--tail" data-face data-max="5">
+      <div class="eyes">
+        <span class="eye"></span>
+        <span class="eye"></span>
+      </div>
+    </div>
+    <p class="caption">Сквиркл с хвостиком: добавляет «чатовость», глазам не мешает</p>
+  </div>
+
+  <div class="cell">
+    <div class="quote">
+      <span class="quote-mark"></span>
+      <span class="quote-mark"></span>
+    </div>
+    <p class="caption">Референс с «кавычками» -- для сравнения</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="cell">
+    <div class="face face--lg" data-face data-max="12">
+      <div class="eyes">
+        <span class="eye"></span>
+        <span class="eye"></span>
+      </div>
+    </div>
+    <p class="caption">Большой сквиркл: окно чата, приветствие, пустые состояния</p>
+  </div>
+
+  <div class="cell">
+    <div class="face face--lg face--tail face--tail--lg" data-face data-max="12">
+      <div class="eyes">
+        <span class="eye"></span>
+        <span class="eye"></span>
+      </div>
+    </div>
+    <p class="caption">Большой с хвостиком</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const NEAR = 130;
+  const FAR = 300;
+
+  const faces = [...document.querySelectorAll('[data-face]')].map((el) => {
+    const eyes = el.querySelector('.eyes');
+    const max = parseFloat(el.getAttribute('data-max')) || 8;
+    return { el, eyes, max, x: 0, y: 0, tx: 0, ty: 0, wide: false };
+  });
+
+  let mx = -9999;
+  let my = -9999;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+  }, { passive: true });
+
+  /* Ближний курсор -- следим; дальний -- цель возвращается в покой */
+  const retarget = () => {
+    for (const f of faces) {
+      const r = f.el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = mx - cx;
+      const dy = my - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < FAR && dist > 1) {
+        const k = dist < NEAR ? 1 : 1 - (dist - NEAR) / (FAR - NEAR);
+        f.tx = (dx / dist) * f.max * k;
+        f.ty = (dy / dist) * f.max * 0.7 * k;
+      } else {
+        f.tx = 0;
+        f.ty = 0;
+      }
+      const wide = dist < NEAR * 0.5;
+      if (wide !== f.wide) {
+        f.wide = wide;
+        f.el.classList.toggle('is-wide', wide);
+      }
+    }
+  };
+
+  const tick = () => {
+    retarget();
+    for (const f of faces) {
+      f.x += (f.tx - f.x) * 0.16;
+      f.y += (f.ty - f.y) * 0.16;
+      f.eyes.style.transform = 'translate(calc(-50% + ' + f.x.toFixed(2) + 'px), calc(-55% + ' + f.y.toFixed(2) + 'px))';
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  /* Покой: глаза блуждают сами, если курсора долго нет рядом */
+  setInterval(() => {
+    const anyNear = faces.some((f) => {
+      const r = f.el.getBoundingClientRect();
+      return Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2)) < NEAR;
+    });
+    if (anyNear) return;
+    for (const f of faces) {
+      f.tx = (Math.random() * 2 - 1) * f.max * 0.6;
+      f.ty = (Math.random() * 2 - 1) * f.max * 0.4;
+    }
+  }, 2200);
+
+  /* Моргание: одиночное или двойное */
+  const blink = () => {
+    const double = Math.random() < 0.3;
+    for (const f of faces) {
+      f.el.classList.add('is-blink');
+      setTimeout(() => f.el.classList.remove('is-blink'), 130);
+      if (double) {
+        setTimeout(() => {
+          f.el.classList.add('is-blink');
+          setTimeout(() => f.el.classList.remove('is-blink'), 110);
+        }, 240);
+      }
+    }
+    setTimeout(blink, 2400 + Math.random() * 2800);
+  };
+  setTimeout(blink, 1500);
+})();
+</script>
+</body>
+</html>

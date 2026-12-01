@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варианты кнопки виджета Vin-Scan</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #eaf1f6; margin: 0; padding: 2rem; }
+  h1 { color: #263b50; }
+  .row { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-end; margin-bottom: 2rem; }
+  .cell { text-align: center; }
+  .cell p { margin: 0.75rem 0 0; font-size: 0.9rem; color: #5b6670; max-width: 220px; }
+  .fab { position: relative; width: 56px; height: 56px; border-radius: 50%; background: #1d5fd1; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(29,95,209,.4); margin: 0 auto; }
+  .fab.m { width: 48px; height: 48px; }
+  .fab svg { width: 30px; height: 30px; }
+  .fab .ai { font-weight: 800; font-size: 19px; letter-spacing: 0.02em; }
+  .fab .spark { width: 26px; height: 26px; }
+  .pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border-radius: 999px; background: #1d5fd1; color: #fff; font-weight: 700; box-shadow: 0 4px 14px rgba(29,95,209,.4); }
+</style>
+</head>
+<body>
+<h1>Варианты кнопки-лаунчера</h1>
+
+<div class="row">
+  <div class="cell">
+    <div class="fab">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2c.62 4.36 2.9 6.64 8.5 8.5v3c-5.6 1.86-7.88 4.14-8.5 8.5h-.001C11.38 17.64 9.1 15.36 3.5 13.5v-3C9.1 8.64 11.38 6.36 12 2z"/>
+        <circle cx="19.5" cy="4.5" r="1.7"/>
+      </svg>
+    </div>
+    <p>Вариант 1: спаркл (звезда) с точкой -- как у Gemini/Copilot</p>
+  </div>
+
+  <div class="cell">
+    <div class="fab">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2c.62 4.36 2.9 6.64 8.5 8.5v3c-5.6 1.86-7.88 4.14-8.5 8.5h-.001C11.38 17.64 9.1 15.36 3.5 13.5v-3C9.1 8.64 11.38 6.36 12 2z"/>
+      </svg>
+    </div>
+    <p>Вариант 1б: чистый спаркл, без точки</p>
+  </div>
+
+  <div class="cell">
+    <div class="fab"><span class="ai">AI</span></div>
+    <p>Вариант 2: текст AI, как предлагает босс</p>
+  </div>
+
+  <div class="cell">
+    <div class="fab">
+      <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11 4c.45 3.17 2.1 4.82 6.2 6.2v2.6C13.1 14.18 11.45 15.83 11 19h-.001C10.55 15.83 8.9 14.18 4.8 12.8v-2.6C8.9 8.82 10.55 7.17 11 4z"/>
+        <path d="M18.5 14.5c.28 1.95 1.27 2.94 3.75 3.75v1.5c-2.48.81-3.47 1.8-3.75 3.75h-.001c-.28-1.95-1.27-2.94-3.749-3.75v-1.5c2.479-.81 3.469-1.8 3.75-3.75z"/>
+      </svg>
+    </div>
+    <p>Вариант 1в: большой + маленький спаркл</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="cell">
+    <div class="fab m">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2c.62 4.36 2.9 6.64 8.5 8.5v3c-5.6 1.86-7.88 4.14-8.5 8.5h-.001C11.38 17.64 9.1 15.36 3.5 13.5v-3C9.1 8.64 11.38 6.36 12 2z"/>
+        <circle cx="19.5" cy="4.5" r="1.7"/>
+      </svg>
+    </div>
+    <p>Мобильный размер 48px, спаркл читается</p>
+  </div>
+
+  <div class="cell">
+    <span class="pill">
+      <svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2c.62 4.36 2.9 6.64 8.5 8.5v3c-5.6 1.86-7.88 4.14-8.5 8.5h-.001C11.38 17.64 9.1 15.36 3.5 13.5v-3C9.1 8.64 11.38 6.36 12 2z"/>
+        <circle cx="19.5" cy="4.5" r="1.7"/>
+      </svg>
+      AI-подбор запчастей
+    </span>
+    <p>Вариант 3: пилюля-лаунчер (иконка + текст)</p>
+  </div>
+
+  <div class="cell">
+    <div class="fab m" style="background:#fff; color:#1d5fd1; border:2px solid #1d5fd1;">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2c.62 4.36 2.9 6.64 8.5 8.5v3c-5.6 1.86-7.88 4.14-8.5 8.5h-.001C11.38 17.64 9.1 15.36 3.5 13.5v-3C9.1 8.64 11.38 6.36 12 2z"/>
+        <circle cx="19.5" cy="4.5" r="1.7"/>
+      </svg>
+    </div>
+    <p>Контурный вариант (белый фон, синий спаркл) -- если синий круг сливается с кнопками магазина</p>
+  </div>
+</div>
+
+</body>
+</html>
