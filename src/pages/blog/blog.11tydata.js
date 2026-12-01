@@ -82,7 +82,7 @@ module.exports = {
     "layout/footer.css",
     "components/cookie.css"
   ],
-  jsFiles: ["header", "consent", "metrika", "status"],
+  jsFiles: ["header", "consent", "metrika"],
   eleventyComputed: {
     postDate: post((data) => parseFolder(data).iso),
     postDateRu: post((data) => parseFolder(data).ru),
