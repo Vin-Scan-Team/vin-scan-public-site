@@ -7,6 +7,8 @@
 //   TELEGRAM_CHAT_ID    канал, например @VinScan_news (секрет или переменная GitHub)
 //   BEFORE_SHA          коммит до пуша (github.event.before)
 //   TELEGRAM_POST_DIRS  необязательно: имена папок через запятую для ручной отправки
+//                       Чтобы заменить уже опубликованный пост, укажите номер сообщения:
+//                       news-30-11-2026=123 (число из ссылки t.me/VinScan_news/123)
 //   DRY_RUN=1           только показать сообщение, ничего не отправлять
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -76,7 +78,27 @@ async function telegram(method, form) {
   if (!json.ok) throw new Error(`Telegram ${method}: ${json.description}`);
 }
 
-async function sendPost(folder) {
+async function editPost(form, folder, editId, caption, coverName) {
+  form.set("message_id", editId);
+  if (coverName) {
+    const jpeg = await sharp(path.join(BLOG_DIR, folder, coverName))
+      .resize({ width: 1600, withoutEnlargement: true })
+      .flatten({ background: "#ffffff" })
+      .jpeg({ quality: 88 })
+      .toBuffer();
+    form.set("media", JSON.stringify({ type: "photo", media: "attach://photo", caption, parse_mode: "HTML" }));
+    form.set("photo", new Blob([jpeg], { type: "image/jpeg" }), "cover.jpg");
+    await telegram("editMessageMedia", form);
+  } else {
+    form.set("parse_mode", "HTML");
+    form.set("text", caption);
+    await telegram("editMessageText", form);
+  }
+  console.log(`Изменён пост ${editId}: ${folder}`);
+}
+
+async function sendPost(entry) {
+  const [folder, editId] = entry.split("=");
   const post = parsePost(folder);
   const url = `${SITE}/blog/${folder}/`;
   const caption = buildCaption(post, url);
@@ -108,7 +130,7 @@ async function sendPost(folder) {
   console.log(`Отправлено в Telegram: ${folder}`);
 }
 
-const folders = findNewFolders().filter((f) => FOLDER_RE.test(f)).sort();
+const folders = findNewFolders().filter((f) => FOLDER_RE.test(f.split("=")[0])).sort();
 if (!folders.length) {
   console.log("Новых статей нет, в Telegram ничего не отправляем.");
   process.exit(0);
