@@ -19,7 +19,7 @@ jsFiles:
   - consent
   - metrika
 ---
-{% from "partials/client-logo.njk" import partner %}
+{% from "partials/client-logo.njk" import logo, partner %}
   <main class="page_main container" id="main">
 
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -29,25 +29,10 @@ jsFiles:
       </ol>
     </nav>
 
-    <section class="section page-hero" aria-labelledby="page-title">
-      <div class="page-hero__content">
-        <span class="section__eyebrow">Клиенты</span>
-        <h1 class="page-hero__title" id="page-title">Наши клиенты: магазины и автосервисы с Vin-Scan</h1>
-        <p class="page-hero__lead">
-          С Vin-Scan работают {{ clients.length }} магазинов автозапчастей и автосервисов на платформе ABCP.
-          Их клиенты отправляют фото СТС или VIN в чат на сайте и получают подбор за секунды.
-        </p>
-        <div class="page-hero__actions">
-          <a class="btn btn--primary" href="/contacts/">Стать клиентом</a>
-          <a class="btn btn--outline" href="/how/">Как это работает</a>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="clients-title">
       <div class="section__head">
         <span class="section__eyebrow">Кто с нами</span>
-        <h2 class="section__title" id="clients-title">Магазины и автосервисы с Vin-Scan</h2>
+        <h1 class="section__title" id="clients-title">Наши клиенты: магазины и автосервисы с Vin-Scan</h1>
       </div>
 
       <div class="partners-block">
@@ -62,6 +47,19 @@ jsFiles:
         {%- endif %}{% endfor %}
         </ul>
       </div>
+
+      <ul class="clients-grid">
+      {%- for client in clients %}
+        <li class="clients-grid__card">
+          <span class="clients-grid__logo">{{ logo(client) }}</span>
+          <span class="clients-grid__name">{{ client.name }}</span>
+          <span class="clients-grid__city">{{ client.city }}</span>
+          {%- if client.url %}
+          <a class="clients-grid__link" href="{{ client.url }}" target="_blank" rel="noopener noreferrer">{{ client.host or client.url }}</a>
+          {%- endif %}
+        </li>
+      {%- endfor %}
+      </ul>
     </section>
 
     <section class="cta-band" aria-labelledby="cta-title">
