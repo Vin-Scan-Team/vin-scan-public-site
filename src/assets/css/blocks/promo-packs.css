@@ -19,13 +19,20 @@
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.promo-packs__card:hover { box-shadow: var(--shadow-lg); }
+.promo-packs__card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
 
 .promo-packs__card--accent {
-  background: linear-gradient(180deg, var(--brand-50), var(--surface) 45%);
+  background: var(--brand-50);
   border: 2px solid var(--brand-600);
   box-shadow: var(--shadow-lg);
+  transform: scale(1.03);
+  z-index: 1;
 }
+
+.promo-packs__card--accent:hover { transform: scale(1.03) translateY(-4px); }
 
 .promo-packs__features {
   display: flex;
