@@ -1,5 +1,13 @@
 [
-  { "url": "/how/", "label": "Как это работает" },
+  {
+    "label": "Как это работает",
+    "children": [
+      { "url": "/how/", "label": "Обзор: как работает Vin-Scan" },
+      { "url": "/chat-bot-dlya-avtozapchastey/", "label": "Чат-бот для автомагазина" },
+      { "url": "/abcp/", "label": "Интеграция с ABCP" },
+      { "url": "/podbor-po-vin-i-foto/", "label": "Подбор по VIN и фото" }
+    ]
+  },
   { "url": "/pricing/", "label": "Тарифы" },
   { "url": "/promo/", "label": "Акция", "badge": "до 21.01" },
   { "url": "/clients/", "label": "Наши клиенты" },

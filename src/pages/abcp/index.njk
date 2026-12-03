@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+permalink: /abcp/
+lastmod: "2026-12-04"
+title: "Чат-бот и подбор запчастей для магазина на ABCP — Vin-Scan"
+description: "Виджет подбора автозапчастей для сайта магазина на ABCP. Vin-Scan получает данные каталога через API, помогает подобрать детали по VIN и запросу клиента."
+ogDescription: "Как подключить AI-чат-бот Vin-Scan к сайту на ABCP: что делает виджет, какие данные используются и что нужно для интеграции."
+ogImageAlt: "Интеграция чат-бота Vin-Scan с сайтом магазина на ABCP"
+cssFiles:
+  - base.css
+  - layout/header.css
+  - blocks/page.css
+  - blocks/blocks.css
+  - blocks/faq.css
+  - blocks/inner.css
+  - layout/footer.css
+  - components/cookie.css
+jsFiles:
+  - header
+  - faq
+  - consent
+  - metrika
+jsonld: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://vin-scan.ru/abcp/#webpage",
+        "url": "https://vin-scan.ru/abcp/",
+        "name": "Чат-бот и подбор запчастей для магазина на ABCP — Vin-Scan",
+        "description": "Виджет подбора автозапчастей для сайта магазина на ABCP. Vin-Scan получает данные каталога через API.",
+        "inLanguage": "ru",
+        "isPartOf": { "@id": "https://vin-scan.ru/#website" },
+        "breadcrumb": { "@id": "https://vin-scan.ru/abcp/#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://vin-scan.ru/abcp/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vin-scan.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Интеграция с ABCP", "item": "https://vin-scan.ru/abcp/" }
+        ]
+      }
+    ]
+  }
+---
+<main class="page_main container" id="main">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">Интеграция с ABCP</span></li></ol></nav>
+
+  <section class="section page-hero" aria-labelledby="page-title"><div class="page-hero__content">
+    <span class="section__eyebrow">Для магазинов на ABCP</span>
+    <h1 class="page-hero__title" id="page-title">Чат-бот для подбора автозапчастей на сайте магазина ABCP</h1>
+    <p class="page-hero__lead">Vin-Scan — виджет для сайта магазина на ABCP, который помогает покупателю подобрать запчасти, масла и технические жидкости. Клиент описывает автомобиль и нужную позицию, указывает VIN или отправляет фото документа.</p>
+    <div class="page-hero__actions"><a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/">Попробовать бесплатно</a><a class="btn btn--outline" href="/how/#connect">Этапы подключения</a></div>
+  </div></section>
+
+  <section class="section" aria-labelledby="integration-title"><div class="section__head"><span class="section__eyebrow">Как устроена интеграция</span><h2 class="section__title" id="integration-title">Виджет использует каталог и данные магазина</h2><p class="section__text">Сервис работает на сайте магазина на ABCP. Доступ к данным каталога настраивается через API; цены и остатки берутся из аккаунта магазина. Уведомления о заявках поступают в каналы, указанные при подключении.</p></div>
+    <ol class="steps steps--three">
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">01</span><h3 class="steps__title">Настроить доступ</h3><p class="steps__text">Для подключения используются данные API ABCP с необходимыми правами. Порядок и требования согласуются при настройке.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">02</span><h3 class="steps__title">Разместить виджет</h3><p class="steps__text">Скрипт виджета добавляется на сайт магазина. Интерфейс чата становится доступен посетителям.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">03</span><h3 class="steps__title">Принимать обращения</h3><p class="steps__text">Покупатель подбирает товар в чате, а магазин получает уведомление и может продолжить общение.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="features-title"><div class="section__head"><span class="section__eyebrow">Возможности подбора</span><h2 class="section__title" id="features-title">Поиск деталей без сложных форм</h2></div>
+    <ul class="audience audience--two">
+      <li class="audience__card"><h3 class="audience__title">По запросу простым языком</h3><p class="audience__text">Клиент может описать автомобиль и нужную деталь обычными словами.</p></li>
+      <li class="audience__card"><h3 class="audience__title">По VIN или фото</h3><p class="audience__text">Можно указать VIN или прислать фото СТС/ПТС для определения данных автомобиля.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Три категории выбора</h3><p class="audience__text">Покупателю предлагаются бюджетный, оптимальный и качественный варианты с заранее выбранными магазином брендами.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Не только запчасти</h3><p class="audience__text">Подбираются также масла и технические жидкости по данным автомобиля.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title"><div class="section__head"><span class="section__eyebrow">Вопросы и ответы</span><h2 class="section__title" id="faq-title">Подключение Vin-Scan к ABCP</h2></div><div class="faq">
+    <details class="faq__item"><summary class="faq__q">Подойдёт ли виджет для сайта не на ABCP?</summary><div class="faq__panel"><p class="faq__a">Сейчас Vin-Scan позиционируется как решение для магазинов на платформе ABCP. Для уточнения совместимости свяжитесь с командой через <a href="/contacts/">страницу контактов</a>.</p></div></details>
+    <details class="faq__item"><summary class="faq__q">Какие доступы нужны для интеграции?</summary><div class="faq__panel"><p class="faq__a">Используется API-доступ ABCP с правами, необходимыми для работы с каталогом и заказами. Конкретный набор доступов зависит от настроек магазина; подробные шаги описаны в <a href="/how/#connect">инструкции по подключению</a>.</p></div></details>
+    <details class="faq__item"><summary class="faq__q">Где посмотреть, как проходит подбор?</summary><div class="faq__panel"><p class="faq__a">На странице <a href="/how/">«Как это работает»</a> показаны этапы диалога клиента с виджетом.</p></div></details>
+  </div></section>
+
+  <section class="section cta-band" aria-labelledby="cta-title"><div><h2 class="cta-band__title" id="cta-title">Узнайте, подойдёт ли интеграция вашему магазину</h2><p class="cta-band__text">Посмотрите тарифы или свяжитесь с нами по вопросам подключения.</p></div><div class="cta-band__actions"><a class="btn btn--primary" href="/pricing/">Тарифы</a><a class="btn btn--outline" href="/contacts/">Контакты</a></div></section>
+</main>
