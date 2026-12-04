@@ -47,11 +47,6 @@
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; align-items: start; }
 
 
-/* Пример диалога: реплики клиента и бота */
-.dialog { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-.dialog__msg { max-width: 85%; padding: 0.75rem 1rem; font-size: 0.9375rem; border-radius: var(--radius-md); }
-.dialog__msg--bot { align-self: flex-start; background: var(--bg); }
-.dialog__msg--client { align-self: flex-end; color: var(--text-inverse); background: var(--primary); }
 
 /* Ссылки «Читайте также» в виде чипсов */
 .chips--links { margin-top: 0; gap: 0.75rem; }
@@ -61,8 +56,7 @@
 .chips--links li:hover { color: var(--primary-soft); background: var(--primary); }
 .chips--links li:hover a { color: var(--primary-soft); }
 
-/* Группы вопросов на странице FAQ */
-.faq-groups { display: flex; flex-direction: column; gap: 2rem; }
+/* Заголовки групп вопросов на странице FAQ */
 .faq-groups__title { margin-bottom: 0.75rem; font-size: 1.25rem; font-weight: 700; }
 
 /* Три шага в ряд */
@@ -115,5 +109,5 @@
   .cta-band { padding: 2rem 1.25rem; }
   .cta-band__actions .btn { width: 100%; }
 
-  .dialog__msg { max-width: 100%; }
+
 }

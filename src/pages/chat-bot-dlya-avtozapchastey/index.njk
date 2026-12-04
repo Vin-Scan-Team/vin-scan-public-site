@@ -88,9 +88,10 @@ jsonld: |
   <section class="section" aria-labelledby="faq-title">
     <div class="section__head"><span class="section__eyebrow">Вопросы и ответы</span><h2 class="section__title" id="faq-title">О чат-боте для автозапчастей</h2></div>
     <div class="faq">
-      <details class="faq__item"><summary class="faq__q">На каких сайтах работает виджет Vin-Scan?</summary><div class="faq__panel"><p class="faq__a">Виджет предназначен для сайтов магазинов на платформе ABCP. Подробности подключения описаны на странице <a href="/abcp/">интеграции с ABCP</a>.</p></div></details>
-      <details class="faq__item"><summary class="faq__q">Какие данные автомобиля можно передать?</summary><div class="faq__panel"><p class="faq__a">Клиент может написать описание автомобиля, указать VIN, артикул или отправить фотографию СТС/ПТС. Подробнее — на странице <a href="/podbor-po-vin-i-foto/">подбора по VIN и фото документов</a>.</p></div></details>
-      <details class="faq__item"><summary class="faq__q">Какие варианты получает покупатель?</summary><div class="faq__panel"><p class="faq__a">Бот показывает бюджетный, оптимальный и качественный варианты. Подходящие категории и бренды магазин продумывает заранее.</p></div></details>
+      {% include "partials/faq-sprite.njk" %}
+      <details class="faq__item"><summary class="faq__q">На каких сайтах работает виджет Vin-Scan?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Виджет предназначен для сайтов магазинов на платформе ABCP. Подробности подключения описаны на странице <a href="/abcp/">интеграции с ABCP</a>.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Какие данные автомобиля можно передать?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Клиент может написать описание автомобиля, указать VIN, артикул или отправить фотографию СТС/ПТС. Подробнее — на странице <a href="/podbor-po-vin-i-foto/">подбора по VIN и фото документов</a>.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Какие варианты получает покупатель?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Бот показывает бюджетный, оптимальный и качественный варианты. Подходящие категории и бренды магазин продумывает заранее.</p></div></details>
     </div>
   </section>
 

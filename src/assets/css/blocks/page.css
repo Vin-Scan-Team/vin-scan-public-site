@@ -64,17 +64,6 @@
   }
 }
 
-.hero__badge {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--warm-ink);
-  background: var(--warm-surface);
-  border: 1px solid var(--warm-border);
-  border-radius: var(--radius-pill);
-}
 
 /* Заголовок собран из контуров логотипа, размер задаётся картинке */
 .hero__title {

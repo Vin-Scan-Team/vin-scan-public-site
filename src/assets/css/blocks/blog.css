@@ -35,14 +35,14 @@
 /* Самая свежая статья занимает всю ширину и показана крупнее */
 .blog-card--featured { grid-column: 1 / -1; }
 
-/* Обложка-баннер 4:1, как у ABCP; у свежей статьи чуть выше */
+/* Обложка-баннер 4:1, как у ABCP */
 .blog-card__cover {
   display: block;
   aspect-ratio: 4 / 1;
   background: var(--brand-100);
   overflow: hidden;
 }
-.blog-card--featured .blog-card__cover { aspect-ratio: 4 / 1; }
+
 .blog-card__cover img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Заглушка, если рядом с заметкой нет cover.* */
@@ -104,13 +104,6 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-}
-
-.post__cover {
-  width: 100%;
-  height: auto;
-  margin-bottom: 2rem;
-  border-radius: var(--radius-md);
 }
 
 
