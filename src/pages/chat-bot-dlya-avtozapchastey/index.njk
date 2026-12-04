@@ -1,0 +1,99 @@
+---
+layout: layouts/base.njk
+permalink: /chat-bot-dlya-avtozapchastey/
+lastmod: "2026-12-04"
+title: "Чат-бот для подбора автозапчастей на сайт автомагазина — Vin-Scan"
+description: "AI-чат-бот и виджет для сайта автомагазина на ABCP: подбор деталей по автомобилю, VIN или фото СТС и ПТС. Три ценовых варианта для клиента."
+ogDescription: "Добавьте на сайт магазина на ABCP чат-бот для подбора автозапчастей. Клиент пишет запрос, вводит VIN или присылает фото документа."
+ogImageAlt: "Чат-бот Vin-Scan для подбора автозапчастей на сайте магазина"
+cssFiles:
+  - base.css
+  - layout/header.css
+  - blocks/page.css
+  - blocks/blocks.css
+  - blocks/faq.css
+  - blocks/inner.css
+  - layout/footer.css
+  - components/cookie.css
+jsFiles:
+  - header
+  - faq
+  - consent
+  - metrika
+jsonld: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://vin-scan.ru/chat-bot-dlya-avtozapchastey/#webpage",
+        "url": "https://vin-scan.ru/chat-bot-dlya-avtozapchastey/",
+        "name": "Чат-бот для подбора автозапчастей на сайт автомагазина — Vin-Scan",
+        "description": "AI-чат-бот и виджет для сайта автомагазина на ABCP: подбор деталей по автомобилю, VIN или фото СТС и ПТС.",
+        "inLanguage": "ru",
+        "isPartOf": { "@id": "https://vin-scan.ru/#website" },
+        "breadcrumb": { "@id": "https://vin-scan.ru/chat-bot-dlya-avtozapchastey/#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://vin-scan.ru/chat-bot-dlya-avtozapchastey/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vin-scan.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Чат-бот для автозапчастей", "item": "https://vin-scan.ru/chat-bot-dlya-avtozapchastey/" }
+        ]
+      }
+    ]
+  }
+---
+<main class="page_main container" id="main">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <ol><li><a href="/">Главная</a></li><li><span aria-current="page">Чат-бот для автозапчастей</span></li></ol>
+  </nav>
+
+  <section class="section page-hero" aria-labelledby="page-title">
+    <div class="page-hero__content">
+      <span class="section__eyebrow">Решение для магазина на ABCP</span>
+      <h1 class="page-hero__title" id="page-title">Чат-бот для подбора автозапчастей на сайт автомагазина</h1>
+      <p class="page-hero__lead">Vin-Scan — AI-чат-бот в виде виджета для сайта магазина на платформе ABCP. Покупатель описывает автомобиль и нужную деталь своими словами, вводит VIN или отправляет фото документа — и получает предложения из ассортимента магазина.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/">Попробовать бесплатно</a>
+        <a class="btn btn--outline" href="/how/">Как работает подбор</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="input-title">
+    <div class="section__head">
+      <span class="section__eyebrow">Подбор в привычном диалоге</span>
+      <h2 class="section__title" id="input-title">Клиенту не нужно разбираться в каталогах</h2>
+      <p class="section__text">Чат помогает начать подбор удобным способом: описание автомобиля и детали простым языком, VIN-код, артикул или фотография СТС/ПТС.</p>
+    </div>
+    <ul class="audience audience--two">
+      <li class="audience__card"><h3 class="audience__title">Запрос своими словами</h3><p class="audience__text">Например, клиент пишет марку и модель автомобиля и называет нужную деталь. Бот уточняет необходимые данные.</p></li>
+      <li class="audience__card"><h3 class="audience__title">По VIN или фото</h3><p class="audience__text">Клиент вводит VIN или присылает фото СТС/ПТС, чтобы сервис распознал данные автомобиля.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Запчасти, масла и жидкости</h3><p class="audience__text">Подбираются детали, масла и технические жидкости по данным автомобиля и каталогу магазина.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Три понятных предложения</h3><p class="audience__text">Клиенту предлагаются бюджетный, оптимальный и качественный варианты. Бренд для каждой категории заранее определяет магазин.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="abcp-title">
+    <div class="section__head">
+      <span class="section__eyebrow">Интеграция</span>
+      <h2 class="section__title" id="abcp-title">Виджет для магазина на ABCP</h2>
+      <p class="section__text">Vin-Scan подключается к сайту на платформе ABCP и использует данные магазина через API. Подробно о подключении, доступах и этапах читайте на странице <a href="/abcp/">интеграция чат-бота с ABCP</a>.</p>
+    </div>
+    <div class="notice"><p>Сервис предназначен для магазинов, работающих на ABCP. Он не является сервисом проверки истории автомобиля для частных лиц.</p></div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="section__head"><span class="section__eyebrow">Вопросы и ответы</span><h2 class="section__title" id="faq-title">О чат-боте для автозапчастей</h2></div>
+    <div class="faq">
+      {% include "partials/faq-sprite.njk" %}
+      <details class="faq__item"><summary class="faq__q">На каких сайтах работает виджет Vin-Scan?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Виджет предназначен для сайтов магазинов на платформе ABCP. Подробности подключения описаны на странице <a href="/abcp/">интеграции с ABCP</a>.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Какие данные автомобиля можно передать?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Клиент может написать описание автомобиля, указать VIN, артикул или отправить фотографию СТС/ПТС. Подробнее — на странице <a href="/podbor-po-vin-i-foto/">подбора по VIN и фото документов</a>.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Какие варианты получает покупатель?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Бот показывает бюджетный, оптимальный и качественный варианты. Подходящие категории и бренды магазин продумывает заранее.</p></div></details>
+    </div>
+  </section>
+
+  <section class="section cta-band" aria-labelledby="cta-title"><div><h2 class="cta-band__title" id="cta-title">Посмотрите, как работает Vin-Scan</h2><p class="cta-band__text">Узнайте об этапах подбора и подключите тестовый период.</p></div><div class="cta-band__actions"><a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/">Попробовать бесплатно</a><a class="btn btn--outline" href="/how/">Как это работает</a></div></section>
+</main>

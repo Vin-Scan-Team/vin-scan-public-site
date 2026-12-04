@@ -192,8 +192,6 @@
 .case__author-name { font-weight: 700; color: var(--text); }
 .case__author-role { font-size: 0.8125rem; }
 
-/* Если файл логотипа или аватарки не загрузился, прячем значок битой картинки */
-.is-broken { visibility: hidden; }
 
 /* ===== Адаптив ===== */
 @media (max-width: 1180px) {

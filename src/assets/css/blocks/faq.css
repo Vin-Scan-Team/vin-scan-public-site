@@ -124,3 +124,8 @@
   .faq__gear { right: 1.125rem; }
   .faq__a { padding: 0 1.125rem 1rem; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__gear { transition: none; }
+  .faq__item.is-open .faq__gear { transform: none; }
+}

@@ -122,7 +122,6 @@
 .footer .footer__social-link--max:hover,
 .footer .footer__social-link--max:focus-visible { background: var(--messenger-max); }
 .footer .footer__social-link:hover { color: var(--text-inverse); transform: translateY(-2px); }
-.footer__social-link--vk:hover  { background: #0077ff; }
 
 @media (prefers-reduced-motion: reduce) {
   .footer__logo-gear,
@@ -157,8 +156,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.06); /* тонкий деликатный разделитель перед реквизитами */
 }
 
-.footer__partners-title,
-.footer__partners-label {
+.footer__partners-title {
   font-size: 0.8125rem;
   color: rgba(255, 255, 255, 0.42);
   letter-spacing: 0.02em;
@@ -188,9 +186,8 @@
   text-underline-offset: 4px;
 }
 
-/* Точки-разделители между элементами (работает и для li, и для a) */
-.footer__partners-list li + li::before,
-.footer__partners-dot {
+/* Точки-разделители между элементами */
+.footer__partners-list li + li::before {
   content: "·";
   margin-right: 1rem;
   color: rgba(255, 255, 255, 0.22);
@@ -210,7 +207,6 @@
 }
 .footer__bottom > * { min-width: 0; }
 .footer__legal { flex: 1 1 28rem; }
-.footer__note  { flex: 0 1 48ch; }
 .footer .footer__legal p + p { margin-top: 0.25rem; }
 
 /* ===== Адаптив ===== */
@@ -242,7 +238,7 @@
     padding: 1.25rem 0 1rem;
   }
   .footer__bottom { flex-direction: column; padding-top: 1.25rem; }
-  .footer__legal, .footer__note { flex: none; }
+  .footer__legal { flex: none; }
 }
 
 /* На узких смартфонах -- всё строго в 1 колонку */
