@@ -99,33 +99,33 @@ jsonld: |
 
   </div>
 
-  <form class="form" id="apply-form" novalidate data-endpoint="" data-mailto="contact@vin-scan.ru">
+  <form class="form" id="apply-form" novalidate autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-endpoint="" data-mailto="contact@vin-scan.ru">
     <div class="form__row">
       <div class="field">
         <label for="f-name">Имя</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+        <input id="f-name" name="name" type="text" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" required>
       </div>
       <div class="field">
         <label for="f-shop">Магазин или сервис</label>
-        <input id="f-shop" name="shop" type="text" autocomplete="organization" placeholder="Название, как его знают клиенты" required>
+        <input id="f-shop" name="shop" type="text" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" required>
       </div>
     </div>
 
     <div class="form__row">
       <div class="field">
         <label for="f-city">Город</label>
-        <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Где работает ваш магазин или сервис" required>
+        <input id="f-city" name="city" type="text" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" >
       </div>
       <div class="field">
         <label for="f-contact">Телефон или Telegram</label>
-        <input id="f-contact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
+        <input id="f-contact" name="contact" type="text" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true"  required>
       </div>
     </div>
 
     <div class="field">
-      <label for="f-volume">Запросов на подбор в день</label>
+      <label for="f-volume">Запросов на подбор<span class="field__mobile-break"></span> в день</label>
       <select id="f-volume" name="volume" required>
-        <option value="" selected disabled>Выберите примерное количество</option>
+        <option value="" selected disabled>Не выбрано</option>
         <option>До 20</option>
         <option>20–100</option>
         <option>Более 100</option>
@@ -133,18 +133,17 @@ jsonld: |
     </div>
 
     <fieldset class="field field--pack">
-      <legend>SEO-настройка сайта</legend>
-      <label for="f-pack">Интересующий пакет</label>
+      <label for="f-pack">Интересующий тариф</label>
       <select id="f-pack" name="pack">
-        <option value="Не нужен" selected>Не нужен</option>
-        {%- for p in seoPacks %}
-        <option value="{{ p.formLabel }}" data-id="{{ p.id }}">{{ p.formLabel }}</option>
-        {%- endfor %}
+        <option value="Пробный период" selected>Пробный период</option>
+        <option value="Старт   🚀 SEO-настройка в подарок по акции при покупке на 2 месяца" data-mobile-label="Старт">Старт   🚀 SEO-настройка в подарок по акции при покупке на 2 месяца</option>
+        <option value="Бизнес">Бизнес</option>
+        <option value="Профи">Профи</option>
       </select>
     </fieldset>
 
     <fieldset class="field field--group">
-      <legend>Где общаетесь с клиентами <span class="field__hint">можно выбрать несколько</span></legend>
+      <legend>Где общаетесь с клиентами</legend>
 
       <div class="choices">
         <label class="choice">
@@ -173,7 +172,7 @@ jsonld: |
       <div id="channel-other-wrap" class="other-wrap" hidden>
         <label for="channel-other-text" class="visually-hidden">Укажите, где ещё вы общаетесь с клиентами</label>
         <input type="text" id="channel-other-text" name="channel_other"
-              maxlength="150" placeholder="Например: онлайн чат на сайте" autocomplete="off">
+              maxlength="150" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true">
       </div>
     </fieldset>
 
@@ -193,7 +192,10 @@ jsonld: |
       </span>
     </div>
 
-    <button class="btn btn--primary" type="submit">Отправить заявку</button>
+    <div class="form__actions" aria-label="Способы отправки заявки">
+      <button class="btn btn--primary" type="submit" data-submit-method="email">Отправить в почту</button>
+      <button class="btn btn--outline" type="submit" data-submit-method="telegram">Отправить в Telegram</button>
+    </div>
     <p class="form__status" role="status" aria-live="polite"></p>
   </form>
 </section>
