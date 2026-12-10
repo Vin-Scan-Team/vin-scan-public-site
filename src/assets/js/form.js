@@ -34,18 +34,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const wanted = new URLSearchParams(window.location.search).get('pack');
     const option = wanted && Array.from(packSelect.options).find((o) => o.dataset.id === wanted);
     if (option) packSelect.value = option.value;
+    const mobileQuery = window.matchMedia('(max-width: 640px)');
+    Array.from(packSelect.options).forEach((o) => {
+      if (o.dataset.mobileLabel) o.dataset.fullLabel = o.text;
+    });
     const syncPackTitle = () => {
       const selected = packSelect.options[packSelect.selectedIndex];
-      packSelect.title = selected.text;
-      if (selected.dataset.mobileLabel && window.matchMedia('(max-width: 640px)').matches) {
-        selected.text = selected.dataset.mobileLabel;
-      } else if (selected.dataset.mobileLabel) {
-        selected.text = 'Старт   🚀 SEO-настройка в подарок по акции при покупке на 2 месяца';
-      }
+      packSelect.title = selected.dataset.fullLabel || selected.text;
+      Array.from(packSelect.options).forEach((o) => {
+        if (o.dataset.mobileLabel) o.text = mobileQuery.matches ? o.dataset.mobileLabel : o.dataset.fullLabel;
+      });
     };
     syncPackTitle();
     packSelect.addEventListener('change', syncPackTitle);
-    window.matchMedia('(max-width: 640px)').addEventListener('change', syncPackTitle);
+    mobileQuery.addEventListener('change', syncPackTitle);
   }
 
   const say = (msg, ok, highlight = '') => {
