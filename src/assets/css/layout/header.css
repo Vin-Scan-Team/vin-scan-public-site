@@ -171,14 +171,6 @@
   flex-shrink: 0;
 }
 
-/* Кнопка в шапке: на десктопе текст переносится на две строки, чтобы не выходить за шапку */
-.header__actions .btn {
-  max-width: 9rem;
-  padding-inline: 1.25rem;
-  line-height: 1.2;
-  text-align: center;
-  white-space: normal;
-}
 
 /* ===== Бургер ===== */
 .header__burger {
@@ -305,6 +297,17 @@
   .nav__list { gap: 1.25rem; }
 }
 
+/* Кнопка в шапке: на 1181–1400px текст переносится на две строки, чтобы не выходить за шапку */
+@media (min-width: 1181px) and (max-width: 1400px) {
+  .header__actions .btn {
+    max-width: 9rem;
+    padding-inline: 1.25rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
 /* Бургер-меню и устройства без наведения: мессенджеры показываем сразу */
 @media (max-width: 1180px) {
   .phone__link { padding: 0.875rem 0; }
@@ -377,7 +380,7 @@
   .nav__sub-link { padding: 0.625rem 0; }
 
   .header__actions { flex-direction: column; align-items: stretch; }
-  .header__actions .btn { width: 100%; max-width: none; }
+  .header__actions .btn { width: 100%; }
 }
 
 @media (max-width: 640px) {
