@@ -77,10 +77,16 @@
 
 .clients-grid__link:hover { text-decoration: underline; }
 
+/* Последняя карточка занимает весь оставшийся ряд, если она была бы одна с пустой ячейкой */
+.clients-grid__card:last-child:nth-child(3n + 2) { grid-column: span 2; }
+
 @media (max-width: 900px) {
   .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clients-grid__card:last-child:nth-child(3n + 2) { grid-column: auto; }
+  .clients-grid__card:last-child:nth-child(odd) { grid-column: span 2; }
 }
 
 @media (max-width: 640px) {
   .clients-grid { grid-template-columns: 1fr; }
+  .clients-grid__card:last-child:nth-child(odd) { grid-column: auto; }
 }
