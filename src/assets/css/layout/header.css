@@ -316,8 +316,7 @@
 .phone__messenger--max:hover .phone__messenger-icon--max,
 .phone__messenger--max:focus-visible .phone__messenger-icon--max { filter: brightness(0) invert(1); }
 
-/* Узкие десктопы (1181–1565px): шапка плавно сжимается, чтобы всё помещалось в одну строку.
-   Значения интерполируются между 1181px (минимум) и 1565px (обычный размер). */
+/* Узкие десктопы (1181–1565px): шапка плавно сжимается, значения интерполируются между 1181px и 1565px */
 @media (min-width: 1181px) and (max-width: 1565px) {
   .header__inner {
     gap: clamp(0.75rem, calc(0.75rem + (100vw - 1181px) * 0.0313), 1.5rem);
