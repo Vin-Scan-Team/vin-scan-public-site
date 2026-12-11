@@ -171,6 +171,15 @@
   flex-shrink: 0;
 }
 
+/* Кнопка в шапке: на десктопе текст переносится на две строки, чтобы не выходить за шапку */
+.header__actions .btn {
+  max-width: 9rem;
+  padding-inline: 1.25rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
 /* ===== Бургер ===== */
 .header__burger {
   display: none;
@@ -368,7 +377,7 @@
   .nav__sub-link { padding: 0.625rem 0; }
 
   .header__actions { flex-direction: column; align-items: stretch; }
-  .header__actions .btn { width: 100%; }
+  .header__actions .btn { width: 100%; max-width: none; }
 }
 
 @media (max-width: 640px) {
