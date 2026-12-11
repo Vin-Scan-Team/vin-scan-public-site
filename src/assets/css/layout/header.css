@@ -172,6 +172,32 @@
 }
 
 
+/* Кнопка «Войти» */
+.header__login {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.header__login:hover,
+.header__login:focus-visible { color: var(--primary); text-decoration: none; }
+
+.header__login-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ===== Бургер ===== */
 .header__burger {
   display: none;
@@ -290,18 +316,30 @@
 .phone__messenger--max:hover .phone__messenger-icon--max,
 .phone__messenger--max:focus-visible .phone__messenger-icon--max { filter: brightness(0) invert(1); }
 
-/* Узкие десктопы: чтобы всё помещалось в одну строку */
-@media (max-width: 1360px) {
-  .header__inner { gap: 1.5rem; }
-  .nav { gap: 1.25rem; }
-  .nav__list { gap: 1.25rem; }
-}
+/* Узкие десктопы (1181–1565px): шапка плавно сжимается, чтобы всё помещалось в одну строку.
+   Значения интерполируются между 1181px (минимум) и 1565px (обычный размер). */
+@media (min-width: 1181px) and (max-width: 1565px) {
+  .header__inner {
+    gap: clamp(0.75rem, calc(0.75rem + (100vw - 1181px) * 0.0313), 1.5rem);
+    padding-inline: clamp(1rem, calc(1rem + (100vw - 1181px) * 0.0625), 2.5rem);
+  }
+  .header__logo { margin-left: clamp(0rem, calc((100vw - 1181px) * 0.03125), 0.75rem); }
+  .nav { gap: clamp(0.75rem, calc(0.75rem + (100vw - 1181px) * 0.0208), 1.25rem); }
+  .nav__list { gap: clamp(0.75rem, calc(0.75rem + (100vw - 1181px) * 0.0208), 1.25rem); }
+  .header__actions { gap: clamp(0.5rem, calc(0.5rem + (100vw - 1181px) * 0.0104), 0.75rem); }
 
-/* Кнопка в шапке: на 1181–1400px текст переносится на две строки, чтобы не выходить за шапку */
-@media (min-width: 1181px) and (max-width: 1400px) {
+  .nav__link,
+  .phone__link,
+  .header__login { font-size: clamp(0.84rem, calc(0.84rem + (100vw - 1181px) * 0.0093), 1.0625rem); }
+  .nav__badge { font-size: clamp(0.6875rem, calc(0.6875rem + (100vw - 1181px) * 0.0026), 0.75rem); padding-inline: clamp(0.3rem, calc(0.3rem + (100vw - 1181px) * 0.0083), 0.5rem); }
+
+  /* Кнопка: «бесплатно» переносится на вторую строку, размеры плавно уменьшаются */
   .header__actions .btn {
-    max-width: 9rem;
-    padding-inline: 1.25rem;
+    width: clamp(7.5rem, calc(7.5rem + (100vw - 1181px) * 0.0938), 9.75rem);
+    height: auto;
+    min-height: 44px;
+    padding: 0.35rem clamp(0.5rem, calc(0.5rem + (100vw - 1181px) * 0.03125), 1.25rem);
+    font-size: clamp(0.8125rem, calc(0.8125rem + (100vw - 1181px) * 0.0078), 1rem);
     line-height: 1.2;
     text-align: center;
     white-space: normal;
@@ -381,6 +419,7 @@
 
   .header__actions { flex-direction: column; align-items: stretch; }
   .header__actions .btn { width: 100%; }
+  .header__login { justify-content: center; padding: 0.875rem 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
 }
 
 @media (max-width: 640px) {
