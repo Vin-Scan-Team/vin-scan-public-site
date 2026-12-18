@@ -10,5 +10,6 @@
   {"slug":"caravanda","name":"Caravanda","url":"https://caravanda.com/","city":"Ломоносов","review":""},
   {"slug":"paliy-auto","name":"ПАЛИЙАВТО","url":"https://paliy-auto.ru/","city":"Симферополь","review":""},
   {"slug":"avtoom","name":"АвтоОм","url":"https://avtoom.ru/","city":"Краснодар","review":""},
-  {"slug":"detalexpert","name":"DETALEXPERT","url":"https://expertdetal.ru/","city":"Санкт-Петербург","review":""}
+  {"slug":"detalexpert","name":"DETALEXPERT","url":"https://expertdetal.ru/","city":"Санкт-Петербург","review":""},
+  {"slug":"atmdetali","name":"АТМДетали","url":"https://atmdetali.ru/","city":"Казань","review":""}
 ]
