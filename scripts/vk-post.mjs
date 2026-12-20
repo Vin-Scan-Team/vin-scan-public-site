@@ -13,6 +13,7 @@ const FOLDER_RE = /^news-(\d{2})-(\d{2})-(\d{4})(?:-(\d+))?$/;
 const COVER_RE = /^cover\.(webp|avif|png|jpe?g)$/i;
 const API_VERSION = "5.199";
 const token = (process.env.VK_ACCESS_TOKEN || "").trim();
+const photoToken = (process.env.VK_PHOTO_ACCESS_TOKEN || "").trim();
 const GROUP_SCREEN_NAME = "vinscan_group";
 const dryRun = process.env.DRY_RUN === "1";
 
@@ -65,8 +66,8 @@ function parsePost(folder) {
   return { title: stripMarkdown(title), body: stripMarkdown(body) };
 }
 
-async function api(method, params = {}) {
-  const form = new URLSearchParams({ ...params, access_token: token, v: API_VERSION });
+async function api(method, params = {}, accessToken = token) {
+  const form = new URLSearchParams({ ...params, access_token: accessToken, v: API_VERSION });
   const response = await fetch(`https://api.vk.com/method/${method}`, { method: "POST", body: form });
   const data = await response.json();
   if (data.error) throw new Error(`VK ${method} (${data.error.error_code}): ${data.error.error_msg}`);
@@ -86,7 +87,8 @@ async function getGroupId() {
 }
 
 async function uploadCover(groupId, file) {
-  const server = await api("photos.getWallUploadServer", { group_id: String(groupId) });
+  if (!photoToken) return undefined;
+  const server = await api("photos.getWallUploadServer", { group_id: String(groupId) }, photoToken);
   const image = await sharp(file).resize({ width: 1600, withoutEnlargement: true })
     .flatten({ background: "#ffffff" }).jpeg({ quality: 88 }).toBuffer();
   const form = new FormData();
@@ -100,7 +102,7 @@ async function uploadCover(groupId, file) {
     photo: String(result.photo),
     server: String(result.server),
     hash: result.hash
-  });
+  }, photoToken);
   const photo = saved[0];
   if (!photo?.owner_id || !photo?.id) throw new Error("VK не вернул сохранённое фото стены");
   return `photo${photo.owner_id}_${photo.id}`;
@@ -117,6 +119,7 @@ async function publish(folder, groupId) {
     return;
   }
   const attachment = cover ? await uploadCover(groupId, path.join(dir, cover)) : undefined;
+  if (cover && !photoToken) console.log(`VK_PHOTO_ACCESS_TOKEN не задан: ${folder} будет опубликована без загруженной обложки.`);
   console.log(`Публикую в VK: ${folder}${attachment ? ` (${attachment})` : ""}`);
   const response = await api("wall.post", {
     owner_id: `-${groupId}`,
