@@ -19,7 +19,7 @@ function findFolders() {
   const manual = (process.env.VK_POST_DIRS || "").split(",").map((s) => s.trim()).filter(Boolean);
   if (manual.length) return manual;
 
-  const all = process.env.VK_POST_ALL === "1";
+  const all = ["1", "true"].includes(process.env.VK_POST_ALL);
   if (all) {
     return fs.readdirSync(BLOG_DIR, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && FOLDER_RE.test(entry.name))
