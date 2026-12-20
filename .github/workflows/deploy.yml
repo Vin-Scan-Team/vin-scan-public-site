@@ -126,6 +126,7 @@ jobs:
       - name: Post articles to VK community
         env:
           VK_ACCESS_TOKEN: ${{ secrets.VK_ACCESS_TOKEN }}
+          VK_GROUP_ID: ${{ secrets.VK_GROUP_ID }}
           BEFORE_SHA: ${{ github.event.before }}
           VK_POST_ALL: ${{ github.event.inputs.vk_all }}
           VK_POST_DIRS: ${{ github.event.inputs.vk_dirs }}
