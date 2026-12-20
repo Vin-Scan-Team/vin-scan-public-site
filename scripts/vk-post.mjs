@@ -12,7 +12,8 @@ const BLOG_DIR = "src/pages/blog";
 const FOLDER_RE = /^news-(\d{2})-(\d{2})-(\d{4})(?:-(\d+))?$/;
 const COVER_RE = /^cover\.(webp|avif|png|jpe?g)$/i;
 const API_VERSION = "5.199";
-const token = process.env.VK_ACCESS_TOKEN;
+const token = (process.env.VK_ACCESS_TOKEN || "").trim();
+const GROUP_SCREEN_NAME = "vinscan_group";
 const dryRun = process.env.DRY_RUN === "1";
 
 function findFolders() {
@@ -73,10 +74,15 @@ async function api(method, params = {}) {
 }
 
 async function getGroupId() {
-  const groups = await api("groups.getById", { group_id: "vinscan_group" });
-  const group = Array.isArray(groups) ? groups[0] : groups?.groups?.[0];
-  if (!group?.id) throw new Error("VK API не вернул ID сообщества vinscan_group");
-  return group.id;
+  const configured = (process.env.VK_GROUP_ID || "").trim().replace(/^-/, "");
+  if (configured) return configured;
+  const attempts = [{ group_id: GROUP_SCREEN_NAME }, { group_ids: GROUP_SCREEN_NAME }];
+  for (const params of attempts) {
+    const result = await api("groups.getById", params);
+    const group = Array.isArray(result) ? result[0] : (result?.groups?.[0] || result);
+    if (group?.id) return String(group.id);
+  }
+  throw new Error(`VK API не вернул ID сообщества ${GROUP_SCREEN_NAME}. Задайте его вручную через VK_GROUP_ID.`);
 }
 
 async function uploadCover(groupId, file) {
@@ -88,6 +94,7 @@ async function uploadCover(groupId, file) {
   const uploaded = await fetch(server.upload_url, { method: "POST", body: form });
   if (!uploaded.ok) throw new Error(`Не удалось загрузить обложку в VK: HTTP ${uploaded.status}`);
   const result = await uploaded.json();
+  if (result.error) throw new Error(`Ошибка загрузки обложки в VK: ${result.error.error_msg || JSON.stringify(result.error)}`);
   const saved = await api("photos.saveWallPhoto", {
     group_id: String(groupId),
     photo: String(result.photo),
@@ -110,6 +117,7 @@ async function publish(folder, groupId) {
     return;
   }
   const attachment = cover ? await uploadCover(groupId, path.join(dir, cover)) : undefined;
+  console.log(`Публикую в VK: ${folder}${attachment ? ` (${attachment})` : ""}`);
   const response = await api("wall.post", {
     owner_id: `-${groupId}`,
     from_group: "1",
@@ -136,7 +144,15 @@ if (!dryRun && !token) {
   process.exit(1);
 }
 
-const groupId = dryRun ? "dry-run" : await getGroupId();
+let groupId = "dry-run";
+if (!dryRun) {
+  try {
+    groupId = await getGroupId();
+  } catch (error) {
+    console.error(`Не удалось определить ID сообщества VK: ${error.message}`);
+    process.exit(1);
+  }
+}
 let failed = false;
 for (const folder of folders) {
   try {

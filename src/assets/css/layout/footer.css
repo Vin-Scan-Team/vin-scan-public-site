@@ -121,6 +121,9 @@
 .footer .footer__social-link--max { background: #242424; }
 .footer .footer__social-link--max:hover,
 .footer .footer__social-link--max:focus-visible { background: var(--messenger-max); }
+.footer .footer__social-link--vk { background: #242424; }
+.footer .footer__social-link--vk:hover,
+.footer .footer__social-link--vk:focus-visible { background: #0077ff; }
 .footer .footer__social-link:hover { color: var(--text-inverse); transform: translateY(-2px); }
 
 @media (prefers-reduced-motion: reduce) {
