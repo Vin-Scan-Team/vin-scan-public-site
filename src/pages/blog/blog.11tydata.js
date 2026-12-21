@@ -100,19 +100,35 @@ module.exports = {
     side: post(findSide),
     ogImage: post((data) => findCover(data)),
     ogImageAlt: post((data) => data.postTitle),
-    jsonld: post((data) => JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "@id": `https://vin-scan.ru${data.page.url}#post`,
-      headline: data.postTitle,
-      description: data.description,
-      datePublished: data.postDate,
-      dateModified: data.postDate,
-      inLanguage: "ru",
-      mainEntityOfPage: `https://vin-scan.ru${data.page.url}`,
-      ...(data.cover ? { image: `https://vin-scan.ru${data.cover}` } : {}),
-      author: { "@id": "https://vin-scan.ru/#org" },
-      publisher: { "@id": "https://vin-scan.ru/#org" }
-    }, null, 2))
+    jsonld: post((data) => {
+      const pageUrl = `https://vin-scan.ru${data.page.url}`;
+      return JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": `${pageUrl}#post`,
+            headline: data.postTitle,
+            description: data.description,
+            datePublished: data.postDate,
+            dateModified: data.postDate,
+            inLanguage: "ru",
+            mainEntityOfPage: pageUrl,
+            ...(data.cover ? { image: `https://vin-scan.ru${data.cover}` } : {}),
+            author: { "@id": "https://vin-scan.ru/#org" },
+            publisher: { "@id": "https://vin-scan.ru/#org" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${pageUrl}#breadcrumb`,
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Главная", item: "https://vin-scan.ru/" },
+              { "@type": "ListItem", position: 2, name: "Блог", item: "https://vin-scan.ru/blog/" },
+              { "@type": "ListItem", position: 3, name: data.postTitle, item: pageUrl }
+            ]
+          }
+        ]
+      }, null, 2);
+    })
   }
 };

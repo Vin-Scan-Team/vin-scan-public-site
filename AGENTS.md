@@ -157,7 +157,8 @@ flowchart TD
 
 - **Пути:** все URL в `href` и `src` начинаются с `/` (например, `/css/base.css`). Никогда не добавлять `site/` в пути.
 - **Валидация:** запрещён атрибут `style="..."` (правило `no-inline-style: error`). Запрещён тег `<style>...</style>` в HTML (правило `no-style-tag: error`).
-- **Микроразметка:** Schema.org (JSON-LD) в `<head>` для Organization, WebSite, SoftwareApplication.
+- **Микроразметка:** Schema.org (JSON-LD) в `<head>` для Organization, WebSite, SoftwareApplication. Навигационная цепочка `BreadcrumbList` добавляется автоматически transform-ом `breadcrumb-jsonld` из `eleventy.config.js`: из видимой навигации `<nav class="breadcrumbs">`, а если её нет — из `<h1>` (так покрыты юридические страницы). Новая страница получает разметку сама; если у страницы своя `jsonld`, `BreadcrumbList` в неё нужно включить вручную, иначе transform добавит отдельный блок.
+- **Фавиконка:** общий partial `src/_includes/partials/favicon.njk` подключается в `head.njk` и `legal.njk`. Абсолютные URL через `site.url`, файлы: `favicon.ico`, `favicon.svg`, `img/icon-192.png`, `img/icon-512.png` (манифест), `img/apple-touch-icon.png` (180×180).
 - **Доступность:** используйте `aria-label`, `aria-labelledby`, `aria-hidden`, `role`, `visually-hidden` для скринридеров. Skip-link в начале `<body>`.
 - **Форма:** `novalidate` на форме, ручная валидация через JavaScript. Чекбоксы-чипсы со скрытым нативным `<input>`.
 

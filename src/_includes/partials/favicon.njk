@@ -1,0 +1,9 @@
+{#- Фавиконки для браузеров и поисковиков (Яндекс, Google).
+  Абсолютные URL — Яндекс рекомендует ссылку на favicon в корне сайта.
+  favicon.ico (256×256) — основной для поисковых роботов и старых браузеров,
+  favicon.svg — для современных браузеров, PNG-иконки — для манифеста и Apple. -#}
+  <link rel="icon" href="{{ site.url }}/favicon.ico" type="image/x-icon" sizes="any">
+  <link rel="icon" href="{{ site.url }}/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ site.url }}/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{ site.url }}/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="{{ site.url }}/site.webmanifest">
