@@ -110,9 +110,12 @@
 
 .footer__hours-list div {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: 18rem;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.footer__hours-list dt {
+  min-width: 4.5rem;
 }
 
 .footer__hours-list dt,
