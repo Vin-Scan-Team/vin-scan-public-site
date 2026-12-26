@@ -55,6 +55,12 @@ export default {
       '<b>Тариф:</b> ' + esc(cut(data.pack, 150) || '—'),
       '<b>Где общаются с клиентами:</b> ' + esc(cut(channel, 300) || '—'),
       '',
+      '<b>Источник:</b> ' + esc(cut(data.utm_source, 100) || '—'),
+      '<b>Кампания:</b> ' + esc(cut(data.utm_campaign, 150) || '—'),
+      '<b>Ключевая фраза:</b> ' + esc(cut(data.utm_term, 200) || '—'),
+      '<b>Объявление:</b> ' + esc(cut(data.utm_content, 150) || '—'),
+      '<b>YCLID:</b> ' + esc(cut(data.yclid, 150) || '—'),
+      '',
       esc(cut(data.page, 200))
     ].join('\n');
 

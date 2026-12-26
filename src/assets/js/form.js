@@ -17,6 +17,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const otherInput = document.getElementById('channel-other-text');
 
   const isPhoneContact = (value) => /\d/.test(value);
+  const ATTRIBUTION_KEY = 'vin_scan_attribution';
+  const attributionNames = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'];
+  const getAttribution = () => {
+    const current = new URLSearchParams(window.location.search);
+    const stored = (() => {
+      try {
+        return JSON.parse(sessionStorage.getItem(ATTRIBUTION_KEY) || '{}');
+      } catch (error) {
+        return {};
+      }
+    })();
+    const attribution = { ...stored };
+    attributionNames.forEach((name) => {
+      const value = current.get(name);
+      if (value) attribution[name] = value.slice(0, 300);
+    });
+    try {
+      if (Object.keys(attribution).length) sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(attribution));
+    } catch (error) {
+      // Storage can be unavailable; the current URL values are still usable.
+    }
+    return attribution;
+  };
   const isValidContact = (value) => {
     const contact = value.trim();
     if (!contact) return false;
@@ -165,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (form.dataset.endpoint) {
         data.page = window.location.href;
         data.company_hp = form.elements.company_hp?.value || '';
+        Object.assign(data, getAttribution());
         const res = await fetch(form.dataset.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
