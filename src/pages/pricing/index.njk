@@ -1,15 +1,16 @@
 ---
 layout: layouts/base.njk
-lastmod: "2026-11-20"
-title: "Тарифы Vin-Scan: от 5 000 ₽ в месяц за подбор запчастей"
-description: "Тарифы Vin-Scan: Старт 5 000 ₽, Бизнес 10 000 ₽, Профи 15 000 ₽ в месяц. Цена зависит от лимитов подборов по VIN и фото СТС и заявок. Пробный период 14 дней бесплатно."
-ogDescription: "Три тарифа Vin-Scan для магазинов и автосервисов на ABCP: до 100, 250 или 450 подборов по VIN и фото СТС и до 60, 140 или 250 заявок в месяц. Пробный период 14 дней бесплатно."
+lastmod: "2026-12-26"
+title: "Сколько стоит сервис подбора запчастей для магазина — тарифы Vin-Scan"
+description: "Сервис подбора автозапчастей для магазинов стоит от 5 000 ₽ в месяц. Тарифы Vin-Scan: Старт, Бизнес и Профи. 14 дней бесплатно, без привязки карты."
+ogDescription: "Цена чат-бота для подбора запчастей по VIN и фото СТС — от 5 000 ₽ в месяц. Три тарифа Vin-Scan для магазинов и автосервисов, 14 дней бесплатно."
 ogImageAlt: "Чат Vin-Scan на сайте магазина: подбор запчастей по фото СТС"
 cssFiles:
   - base.css
   - layout/header.css
   - blocks/page.css
   - blocks/blocks.css
+  - blocks/faq.css
   - blocks/inner.css
   - blocks/promo-packs.css
   - layout/footer.css
@@ -19,6 +20,7 @@ jsFiles:
   - consent
   - metrika
   - promo
+  - faq
 jsonld: |
   {
     "@context": "https://schema.org",
@@ -27,8 +29,8 @@ jsonld: |
         "@type": "WebPage",
         "@id": "https://vin-scan.ru/pricing/#webpage",
         "url": "https://vin-scan.ru/pricing/",
-        "name": "Тарифы Vin-Scan: от 5 000 ₽ в месяц за подбор запчастей",
-        "description": "Тарифы Vin-Scan: Старт 5 000 ₽, Бизнес 10 000 ₽, Профи 15 000 ₽ в месяц. Цена зависит от лимитов подборов по VIN и фото СТС и заявок. Пробный период 14 дней бесплатно.",
+        "name": "Сколько стоит сервис подбора запчастей для магазина — тарифы Vin-Scan",
+        "description": "Сервис подбора автозапчастей для магазинов стоит от 5 000 ₽ в месяц. Тарифы Vin-Scan: Старт, Бизнес и Профи. 14 дней бесплатно, без привязки карты.",
         "inLanguage": "ru",
         "isPartOf": { "@id": "https://vin-scan.ru/#website" },
         "breadcrumb": { "@id": "https://vin-scan.ru/pricing/#breadcrumb" }
@@ -39,6 +41,16 @@ jsonld: |
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vin-scan.ru/" },
           { "@type": "ListItem", "position": 2, "name": "Тарифы", "item": "https://vin-scan.ru/pricing/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://vin-scan.ru/pricing/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Сколько стоит сервис подбора запчастей для магазина?", "acceptedAnswer": { "@type": "Answer", "text": "Три тарифа: «Старт» — 5 000 ₽ в месяц, «Бизнес» — 10 000 ₽, «Профи» — 15 000 ₽. Выбор зависит от количества заявок и подборов по VIN и фото СТС/ПТС." } },
+          { "@type": "Question", "name": "Есть ли бесплатный пробный период?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Первые 14 дней или до 30 заявок и 50 подборов — бесплатно, что наступит раньше. Банковскую карту привязывать не нужно." } },
+          { "@type": "Question", "name": "Что происходит, если лимит закончился во время теста?", "acceptedAnswer": { "@type": "Answer", "text": "Автоматический подбор приостанавливается, но виджет продолжает принимать обращения для менеджера. Доплата за превышение лимитов в пробный период не начисляется." } },
+          { "@type": "Question", "name": "Для каких магазинов подходит Vin-Scan?", "acceptedAnswer": { "@type": "Answer", "text": "Для магазинов и автосервисов, которые работают на ABCP или планируют подключить эту платформу. Готовая интеграция сейчас предусмотрена с ABCP; возможность подключения другой системы обсуждаем отдельно." } }
         ]
       },
       {
@@ -70,10 +82,11 @@ jsonld: |
     <section class="section page-hero" aria-labelledby="page-title">
       <div class="page-hero__content">
         <span class="section__eyebrow">Тарифы</span>
-        <h1 class="page-hero__title" id="page-title">Тарифы на подбор запчастей по VIN и фото СТС</h1>
+        <h1 class="page-hero__title" id="page-title">Сколько стоит сервис подбора запчастей для магазина</h1>
         <p class="page-hero__lead">
-          Цена зависит от того, сколько заявок и подборов по VIN и фото СТС/ПТС вы получаете в месяц, а не от числа менеджеров.
-          Все возможности есть на каждом тарифе. Различаются лимиты и поддержка.
+          Vin-Scan стоит от 5 000 ₽ в месяц: «Старт» — 5 000 ₽, «Бизнес» — 10 000 ₽, «Профи» — 15 000 ₽.
+          Все три тарифа включают чат-бота, подбор по VIN и фото СТС/ПТС, интеграцию с каталогом и уведомления для команды.
+          Первые 14 дней — бесплатно, банковскую карту привязывать не нужно.
         </p>
         <div class="page-hero__actions">
           <a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/register.html">Попробовать бесплатно</a>
@@ -90,7 +103,7 @@ jsonld: |
       </div>
 
       <div class="notice">
-        <span>Пробный период — 14 дней или до 30 заявок и 50 подборов бесплатно, что наступит раньше. Если лимит закончился, сервис не отключается: сверх лимита вы платите <a href="#overage">по ставкам тарифа</a>.</span>
+        <span>Пробный период — 14 дней или до 30 заявок и 50 подборов бесплатно, что наступит раньше. При достижении лимитов автоматический подбор приостанавливается, а виджет продолжает принимать обращения для менеджера. Доплата в пробный период не начисляется.</span>
       </div>
 
       <div class="compare-wrap">
@@ -384,6 +397,32 @@ jsonld: |
             и сможете выбрать тариф по фактическим данным.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing-faq" aria-labelledby="pricing-faq-title">
+      <div class="section__head">
+        <span class="section__eyebrow">Ответы о цене</span>
+        <h2 class="section__title" id="pricing-faq-title">Частые вопросы о тарифах Vin-Scan</h2>
+      </div>
+      <div class="faq">
+        {% include "partials/faq-sprite.njk" %}
+        <details class="faq__item">
+          <summary class="faq__q">Сколько стоит сервис подбора запчастей для магазина?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary>
+          <div class="faq__panel"><p class="faq__a">Три тарифа: «Старт» — 5 000 ₽ в месяц, «Бизнес» — 10 000 ₽, «Профи» — 15 000 ₽. Выбор зависит от количества заявок и подборов по VIN и фото СТС/ПТС.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Есть ли бесплатный пробный период?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary>
+          <div class="faq__panel"><p class="faq__a">Да. Первые 14 дней или до 30 заявок и 50 подборов — бесплатно, что наступит раньше. Банковскую карту привязывать не нужно.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Что происходит, если лимит закончился во время теста?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary>
+          <div class="faq__panel"><p class="faq__a">Автоматический подбор приостанавливается, но виджет продолжает принимать обращения для менеджера. Доплата за превышение лимитов в пробный период не начисляется.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Для каких магазинов подходит Vin-Scan?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary>
+          <div class="faq__panel"><p class="faq__a">Для магазинов и автосервисов, которые работают на ABCP или планируют подключить эту платформу. Готовая интеграция сейчас предусмотрена с ABCP; возможность подключения другой системы обсуждаем отдельно.</p></div>
+        </details>
       </div>
     </section>
 

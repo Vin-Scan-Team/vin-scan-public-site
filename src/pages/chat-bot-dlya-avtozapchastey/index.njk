@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 permalink: /chat-bot-dlya-avtozapchastey/
-lastmod: "2026-12-04"
+lastmod: "2026-12-26"
 title: "Чат-бот для подбора автозапчастей на сайт автомагазина — Vin-Scan"
 description: "AI-чат-бот и виджет для сайта автомагазина на ABCP: подбор деталей по автомобилю, VIN или фото СТС и ПТС. Три ценовых варианта для клиента."
 ogDescription: "Добавьте на сайт магазина на ABCP чат-бот для подбора автозапчастей. Клиент пишет запрос, вводит VIN или присылает фото документа."
@@ -55,6 +55,7 @@ jsonld: |
       <span class="section__eyebrow">Решение для магазина на ABCP</span>
       <h1 class="page-hero__title" id="page-title">Чат-бот для подбора автозапчастей на сайт автомагазина</h1>
       <p class="page-hero__lead">Vin-Scan — AI-чат-бот в виде виджета для сайта магазина на платформе ABCP. Покупатель описывает автомобиль и нужную деталь своими словами, вводит VIN или отправляет фото документа — и получает предложения из ассортимента магазина.</p>
+      <p class="page-hero__lead">Стоимость — от 5 000 ₽ в месяц. Есть тарифы «Старт», «Бизнес» и «Профи», а первые 14 дней можно протестировать бесплатно. <a href="/pricing/">Сравнить тарифы</a>.</p>
       <div class="page-hero__actions">
         <a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/register.html">Попробовать бесплатно</a>
         <a class="btn btn--outline" href="/how/">Как работает подбор</a>
@@ -89,6 +90,7 @@ jsonld: |
     <div class="section__head"><span class="section__eyebrow">Вопросы и ответы</span><h2 class="section__title" id="faq-title">О чат-боте для автозапчастей</h2></div>
     <div class="faq">
       {% include "partials/faq-sprite.njk" %}
+      <details class="faq__item"><summary class="faq__q">Сколько стоит чат-бот для магазина автозапчастей?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Тариф «Старт» стоит 5 000 ₽ в месяц, «Бизнес» — 10 000 ₽, «Профи» — 15 000 ₽. Первые 14 дней бесплатно. <a href="/pricing/">Все лимиты и условия</a>.</p></div></details>
       <details class="faq__item"><summary class="faq__q">На каких сайтах работает виджет Vin-Scan?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Виджет предназначен для сайтов магазинов на платформе ABCP. Подробности подключения описаны на странице <a href="/abcp/">интеграции с ABCP</a>.</p></div></details>
       <details class="faq__item"><summary class="faq__q">Какие данные автомобиля можно передать?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Клиент может написать описание автомобиля, указать VIN, артикул или отправить фотографию СТС/ПТС. Подробнее — на странице <a href="/podbor-po-vin-i-foto/">подбора по VIN и фото документов</a>.</p></div></details>
       <details class="faq__item"><summary class="faq__q">Какие варианты получает покупатель?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Бот показывает бюджетный, оптимальный и качественный варианты. Подходящие категории и бренды магазин продумывает заранее.</p></div></details>
