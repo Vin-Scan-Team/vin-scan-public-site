@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+permalink: /b2b-podbor-zapchastey/
+lastmod: "2026-12-26"
+title: "B2B-подбор автозапчастей для магазинов на ABCP — Vin-Scan"
+description: "B2B-виджет Vin-Scan для магазинов и СТО на ABCP: клиент отправляет VIN или фото СТС, а магазин показывает товары, цены и остатки из своего каталога."
+ogDescription: "Автоматизируйте подбор запчастей на сайте магазина ABCP: VIN, фото СТС/ПТС, каталог, цены и остатки магазина."
+ogImageAlt: "B2B-виджет подбора автозапчастей Vin-Scan для магазинов на ABCP"
+cssFiles:
+  - base.css
+  - layout/header.css
+  - blocks/page.css
+  - blocks/blocks.css
+  - blocks/faq.css
+  - blocks/inner.css
+  - layout/footer.css
+  - components/cookie.css
+jsFiles:
+  - header
+  - faq
+  - consent
+  - metrika
+jsonld: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://vin-scan.ru/b2b-podbor-zapchastey/#webpage",
+        "url": "https://vin-scan.ru/b2b-podbor-zapchastey/",
+        "name": "B2B-подбор автозапчастей для магазинов на ABCP — Vin-Scan",
+        "description": "B2B-виджет для подбора запчастей по VIN и фото СТС/ПТС с данными каталога магазина.",
+        "inLanguage": "ru",
+        "isPartOf": { "@id": "https://vin-scan.ru/#website" },
+        "breadcrumb": { "@id": "https://vin-scan.ru/b2b-podbor-zapchastey/#breadcrumb" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://vin-scan.ru/b2b-podbor-zapchastey/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Для кого предназначен Vin-Scan?", "acceptedAnswer": { "@type": "Answer", "text": "Для магазинов автозапчастей и автосервисов, работающих на ABCP или планирующих подключить эту платформу. Это B2B-виджет, а не розничный сервис проверки автомобиля или поиска одной детали для частного лица." } },
+          { "@type": "Question", "name": "Что видит покупатель?", "acceptedAnswer": { "@type": "Answer", "text": "Покупатель отправляет VIN, описание автомобиля или фото СТС/ПТС, после чего виджет показывает подходящие предложения из каталога магазина, включая доступные цены и остатки." } },
+          { "@type": "Question", "name": "Что происходит, если данных недостаточно?", "acceptedAnswer": { "@type": "Answer", "text": "Виджет просит уточнить данные или передаёт обращение менеджеру. Нераспознанное фото не считается подбором." } }
+        ]
+      }
+    ]
+  }
+---
+<main class="page_main container" id="main">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">B2B-подбор для магазинов</span></li></ol></nav>
+
+  <section class="section page-hero" aria-labelledby="page-title"><div class="page-hero__content">
+    <span class="section__eyebrow">B2B для магазинов и СТО</span>
+    <h1 class="page-hero__title" id="page-title">Подбор автозапчастей по VIN и фото СТС на сайте магазина</h1>
+    <p class="page-hero__lead">Vin-Scan — виджет для магазинов автозапчастей на ABCP. Клиент отправляет VIN, описание автомобиля или фото СТС/ПТС, а виджет подбирает товары из каталога магазина и показывает доступные цены и остатки. Это не розничный сервис проверки автомобиля.</p>
+    <div class="page-hero__actions"><a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/register.html">Попробовать бесплатно</a><a class="btn btn--outline" href="/contacts/">Оставить заявку</a></div>
+  </div></section>
+
+  <section class="section" aria-labelledby="audience-title"><div class="section__head"><span class="section__eyebrow">Кому подходит</span><h2 class="section__title" id="audience-title">Инструмент для B2B-продаж автозапчастей</h2><p class="section__text">Vin-Scan помогает магазину сократить ручной ввод данных и дать посетителю понятный путь от автомобиля до предложения из собственного ассортимента.</p></div>
+    <ul class="audience audience--two">
+      <li class="audience__card"><h3 class="audience__title">Магазинам на ABCP</h3><p class="audience__text">Виджет использует каталог магазина, его цены и остатки.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Автосервисам</h3><p class="audience__text">Клиент может передать данные автомобиля без ручного заполнения сложной формы.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Командам продаж</h3><p class="audience__text">Менеджер подключается к диалогу, когда нужна консультация, проверка или оформление заказа.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Не для частного поиска</h3><p class="audience__text">Сервис не выдаёт отчёты об истории автомобиля и не продаёт отдельные запчасти физическим лицам.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="process-title"><div class="section__head"><span class="section__eyebrow">Сценарий работы</span><h2 class="section__title" id="process-title">От фото документа до предложения магазина</h2></div>
+    <ol class="steps steps--three">
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">01</span><h3 class="steps__title">Клиент передаёт данные</h3><p class="steps__text">Вводит VIN, описывает автомобиль или отправляет фото СТС/ПТС в чат на сайте магазина.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">02</span><h3 class="steps__title">Виджет определяет автомобиль</h3><p class="steps__text">Vin-Scan распознаёт данные и подбирает позиции с учётом каталога, цен и остатков магазина.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">03</span><h3 class="steps__title">Магазин получает обращение</h3><p class="steps__text">Клиент выбирает подходящее предложение, а менеджер помогает при необходимости и оформляет заказ.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="integration-title"><div class="section__head"><span class="section__eyebrow">Подключение</span><h2 class="section__title" id="integration-title">Готовая интеграция с ABCP</h2><p class="section__text">Для работы виджета настраивается доступ к данным магазина на ABCP и размещается скрипт на сайте. Подробности зависят от конфигурации магазина и согласуются при подключении.</p></div><p class="section__text">Посмотрите <a href="/abcp/">условия интеграции с ABCP</a>, <a href="/pricing/">тарифы</a> и <a href="/how/">этапы работы виджета</a>.</p></section>
+
+  <section class="section" aria-labelledby="faq-title"><div class="section__head"><span class="section__eyebrow">Вопросы и ответы</span><h2 class="section__title" id="faq-title">B2B-подбор по VIN и фото СТС</h2></div><div class="faq">
+    {% include "partials/faq-sprite.njk" %}
+    <details class="faq__item"><summary class="faq__q">Для кого предназначен Vin-Scan?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Для магазинов автозапчастей и автосервисов на ABCP. Vin-Scan — B2B-виджет магазина, а не сервис для частного поиска деталей, проверки VIN или истории автомобиля.</p></div></details>
+    <details class="faq__item"><summary class="faq__q">Что получает покупатель?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Покупатель отправляет VIN, описание автомобиля или фото СТС/ПТС и получает предложения из каталога магазина с доступными ценами и остатками.</p></div></details>
+    <details class="faq__item"><summary class="faq__q">Что будет при ошибке распознавания?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Виджет попросит повторить фото или ввести VIN вручную. Если автоматический подбор невозможен, клиент может позвать менеджера; нераспознанное фото не считается подбором.</p></div></details>
+  </div></section>
+
+  <section class="section cta-band" aria-labelledby="cta-title"><div><h2 class="cta-band__title" id="cta-title">Покажите клиентам каталог магазина</h2><p class="cta-band__text">Подключите B2B-виджет Vin-Scan к сайту на ABCP.</p></div><div class="cta-band__actions"><a class="btn btn--primary" href="/contacts/">Оставить заявку</a><a class="btn btn--outline" href="/pricing/">Тарифы</a></div></section>
+</main>

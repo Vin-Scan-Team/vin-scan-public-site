@@ -5,7 +5,8 @@
       { "url": "/how/", "label": "Обзор: как работает Vin-Scan" },
       { "url": "/chat-bot-dlya-avtozapchastey/", "label": "Чат-бот для автомагазина" },
       { "url": "/abcp/", "label": "Интеграция с ABCP" },
-      { "url": "/podbor-po-vin-i-foto/", "label": "Подбор по VIN и фото" }
+      { "url": "/podbor-po-vin-i-foto/", "label": "Подбор по VIN и фото" },
+            { "url": "/b2b-podbor-zapchastey/", "label": "B2B-подбор для магазинов" }
     ]
   },
   { "url": "/pricing/", "label": "Тарифы" },

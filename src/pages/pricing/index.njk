@@ -48,7 +48,7 @@ jsonld: |
         "@id": "https://vin-scan.ru/pricing/#faq",
         "mainEntity": [
           { "@type": "Question", "name": "Сколько стоит сервис подбора запчастей для магазина?", "acceptedAnswer": { "@type": "Answer", "text": "Три тарифа: «Старт» — 5 000 ₽ в месяц, «Бизнес» — 10 000 ₽, «Профи» — 15 000 ₽. Выбор зависит от количества заявок и подборов по VIN и фото СТС/ПТС." } },
-          { "@type": "Question", "name": "Есть ли бесплатный пробный период?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Первые 14 дней или до 30 заявок и 50 подборов — бесплатно, что наступит раньше. Банковскую карту привязывать не нужно." } },
+          { "@type": "Question", "name": "Есть ли бесплатный пробный период?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Первые 14 дней или до 30 заявок и 50 подборов — бесплатно, что наступит раньше. Также действует ограничение не более 15 подборов в сутки. Банковскую карту привязывать не нужно." } },
           { "@type": "Question", "name": "Что происходит, если лимит закончился во время теста?", "acceptedAnswer": { "@type": "Answer", "text": "Автоматический подбор приостанавливается, но виджет продолжает принимать обращения для менеджера. Доплата за превышение лимитов в пробный период не начисляется." } },
           { "@type": "Question", "name": "Для каких магазинов подходит Vin-Scan?", "acceptedAnswer": { "@type": "Answer", "text": "Для магазинов и автосервисов, которые работают на ABCP или планируют подключить эту платформу. Готовая интеграция сейчас предусмотрена с ABCP; возможность подключения другой системы обсуждаем отдельно." } }
         ]
@@ -103,7 +103,7 @@ jsonld: |
       </div>
 
       <div class="notice">
-        <span>Пробный период — 14 дней или до 30 заявок и 50 подборов бесплатно, что наступит раньше. При достижении лимитов автоматический подбор приостанавливается, а виджет продолжает принимать обращения для менеджера. Доплата в пробный период не начисляется.</span>
+        <span>Пробный период — 14 дней или до 30 заявок и 50 подборов бесплатно, что наступит раньше. Не более 15 подборов в сутки. При достижении лимитов автоматический подбор приостанавливается, а виджет продолжает принимать обращения для менеджера. Доплата в пробный период не начисляется.</span>
       </div>
 
       <div class="compare-wrap">
@@ -174,9 +174,9 @@ jsonld: |
             </tr>
             <tr>
               <th scope="row"><span class="visually-hidden">Выбрать тариф</span></th>
-              <td><div class="promo-packs__pair"><a class="btn btn--outline" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/register.html" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
-              <td><div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/register.html" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
-              <td><div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/register.html" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
+              <td><div class="promo-packs__pair"><a class="btn btn--outline" href="/contacts/?pack=start#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/register.html" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
+              <td><div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/?pack=business#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/register.html" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
+              <td><div class="promo-packs__pair"><a class="btn btn--primary" href="/contacts/?pack=pro#apply" data-goal="promo_pack_click">Оставить заявку</a><a class="promo-packs__self" href="https://lk.vin-scan.ru/cabinet/register.html" data-goal="promo_selfserve_click">Подключиться самостоятельно</a></div></td>
             </tr>
           </tbody>
         </table>
@@ -301,7 +301,7 @@ jsonld: |
       <div class="section__head">
         <span class="section__eyebrow">Пробный период</span>
         <h2 class="section__title" id="trial-steps-title">Как проходит бесплатный пробный период</h2>
-        <p class="section__text">Проверьте подбор на своём сайте и своих клиентах, прежде чем платить. Пробный период — 14 календарных дней или до 50 подборов и 30 заявок, что наступит раньше.</p>
+        <p class="section__text">Проверьте подбор на своём сайте и своих клиентах, прежде чем платить. Пробный период — 14 календарных дней или до 50 подборов и 30 заявок, что наступит раньше. Ограничение — не более 15 подборов в сутки.</p>
       </div>
 
       <ol class="steps">
@@ -337,7 +337,7 @@ jsonld: |
       <ul class="audience">
         <li class="steps__item">
           <h3 class="steps__title">Что вы получаете</h3>
-          <p class="steps__text">Бесплатный доступ к Vin-Scan на 14 дней (или до 30 заявок и 50 подборов), подключение к вашему сайту, загрузку вашего прайс-листа в сервис и персонального менеджера на время теста.</p>
+          <p class="steps__text">Бесплатный доступ к Vin-Scan на 14 дней (или до 30 заявок и 50 подборов; не более 15 подборов в сутки), подключение к вашему сайту, загрузку вашего прайс-листа в сервис и персонального менеджера на время теста.</p>
         </li>
         <li class="steps__item">
           <h3 class="steps__title">Что нужно от вас</h3>
@@ -413,7 +413,7 @@ jsonld: |
         </details>
         <details class="faq__item">
           <summary class="faq__q">Есть ли бесплатный пробный период?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary>
-          <div class="faq__panel"><p class="faq__a">Да. Первые 14 дней или до 30 заявок и 50 подборов — бесплатно, что наступит раньше. Банковскую карту привязывать не нужно.</p></div>
+          <div class="faq__panel"><p class="faq__a">Да. Первые 14 дней или до 30 заявок и 50 подборов — бесплатно, что наступит раньше. Ограничение — не более 15 подборов в сутки. Банковскую карту привязывать не нужно.</p></div>
         </details>
         <details class="faq__item">
           <summary class="faq__q">Что происходит, если лимит закончился во время теста?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary>
