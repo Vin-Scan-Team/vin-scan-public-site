@@ -157,12 +157,82 @@
 
 @media (prefers-reduced-motion: reduce) {
   .footer__logo-gear,
-  .footer .footer__social-link { transition: none; }
+  .footer .footer__social-link,
+  .footer__group > .footer__title::after,
+  .footer__group-title::after { transition: none; }
   .footer__logo:hover .footer__logo-gear,
   .footer .footer__social-link:hover { transform: none; }
 }
 
-/* Колонки ссылок */
+/* Раскрывающиеся группы ссылок */
+.footer__group { margin: 0; }
+.footer__group-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--footer-link);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.footer__group-title::-webkit-details-marker { display: none; }
+.footer__group-title::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-0.15rem);
+  transition: transform 0.2s ease;
+}
+.footer__group[open] > .footer__group-title::after {
+  transform: rotate(225deg) translate(-0.1rem, -0.1rem);
+}
+.footer__group-title:focus-visible {
+  outline: 2px solid var(--text-inverse);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.footer__sublist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0.625rem 0 0;
+  padding: 0 0 0 0.25rem;
+}
+.footer__group > .footer__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.footer__group > .footer__title::-webkit-details-marker { display: none; }
+.footer__group > .footer__title::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-0.15rem);
+  transition: transform 0.2s ease;
+}
+.footer__group[open] > .footer__title::after {
+  transform: rotate(225deg) translate(-0.1rem, -0.1rem);
+}
+.footer__group > .footer__title:focus-visible {
+  outline: 2px solid var(--text-inverse);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 .footer__title {
   margin-bottom: 1rem;
   font-size: 1rem;

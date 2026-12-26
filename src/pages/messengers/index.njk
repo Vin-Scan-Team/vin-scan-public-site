@@ -1,0 +1,149 @@
+---
+layout: layouts/base.njk
+permalink: /messengers/
+lastmod: "2026-12-26"
+title: "Подбор автозапчастей в Telegram и MAX — Vin-Scan"
+description: "Подключите подбор автозапчастей в Telegram и MAX к магазину на ABCP. Клиент отправляет VIN или фото СТС, получает предложения из каталога и может оформить заказ в чате."
+ogDescription: "Единый подбор запчастей в виджете сайта, Telegram и MAX: VIN, фото СТС, каталог ABCP, цены, наличие и передача обращения менеджеру."
+ogImageAlt: "Подбор автозапчастей в Telegram и MAX для магазина на ABCP"
+cssFiles:
+  - base.css
+  - layout/header.css
+  - blocks/page.css
+  - blocks/blocks.css
+  - blocks/faq.css
+  - blocks/inner.css
+  - layout/footer.css
+  - components/cookie.css
+jsFiles:
+  - header
+  - faq
+  - consent
+  - metrika
+jsonld: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://vin-scan.ru/messengers/#webpage",
+        "url": "https://vin-scan.ru/messengers/",
+        "name": "Подбор автозапчастей в Telegram и MAX — Vin-Scan",
+        "description": "Подбор автозапчастей в Telegram и MAX с каталогом, ценами и наличием магазина на ABCP.",
+        "inLanguage": "ru",
+        "isPartOf": { "@id": "https://vin-scan.ru/#website" },
+        "breadcrumb": { "@id": "https://vin-scan.ru/messengers/#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://vin-scan.ru/messengers/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vin-scan.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Telegram и MAX", "item": "https://vin-scan.ru/messengers/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://vin-scan.ru/messengers/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Работает ли подбор в Telegram и MAX так же, как на сайте?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Бот использует ту же логику подбора и данные каталога магазина, что и виджет на сайте: клиент может описать запчасть, указать VIN или отправить фото СТС." } },
+          { "@type": "Question", "name": "Где менеджер получает уведомления?", "acceptedAnswer": { "@type": "Answer", "text": "Менеджер может подключить Telegram или MAX для уведомлений о просьбах связаться, новых заказах, завершённых подборах и других важных событиях. Клиентский бот и канал уведомлений настраиваются независимо." } },
+          { "@type": "Question", "name": "Можно ли оформить заказ в чате?", "acceptedAnswer": { "@type": "Answer", "text": "Да, если магазин включил этот сценарий. Чат-бот сам оформляет заказ в ABCP, запрашивая имя и телефон клиента. Если выбран сценарий с кнопкой «Купить на сайте», бот фиксирует выбранную запчасть и отправляет заявку менеджеру; такая заявка также тарифицируется, поскольку подбор состоялся." } }
+        ]
+      }
+    ]
+  }
+---
+<main class="page_main container" id="main">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <ol><li><a href="/">Главная</a></li><li><span aria-current="page">Telegram и MAX</span></li></ol>
+  </nav>
+
+  <section class="section page-hero" aria-labelledby="page-title">
+    <div class="page-hero__content">
+      <span class="section__eyebrow">Для магазинов на ABCP</span>
+      <h1 class="page-hero__title" id="page-title">Подбор автозапчастей в Telegram и MAX</h1>
+      <p class="page-hero__lead">Подключите чат-бота магазина в привычном для клиента мессенджере. Он использует тот же каталог и логику подбора, что и виджет на сайте: принимает описание детали, VIN или фото СТС, показывает подходящие предложения, цены и наличие.</p>
+      <p class="page-hero__lead">Клиент получает готовый вариант запчасти и может оформить заказ в чате или перейти на сайт магазина. Если нужна помощь, бот передаст обращение менеджеру.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/register.html">Попробовать бесплатно</a>
+        <a class="btn btn--outline" href="/contacts/">Обсудить подключение</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="channels-title">
+    <div class="section__head">
+      <span class="section__eyebrow">Один сервис — три канала</span>
+      <h2 class="section__title" id="channels-title">Клиент выбирает удобный способ общения</h2>
+      <p class="section__text">Виджет на сайте, Telegram и MAX работают по одному сценарию. Магазин может разместить ссылку на нужного бота там, где клиенты уже привыкли задавать вопросы.</p>
+    </div>
+    <ul class="audience audience--two">
+      <li class="audience__card"><h3 class="audience__title">Виджет на сайте</h3><p class="audience__text">Посетитель сайта сразу начинает подбор в чате магазина, не переходя в другие сервисы.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Telegram</h3><p class="audience__text">Клиент открывает Telegram-бота магазина, отправляет запрос или фото СТС и получает результат в привычном чате.</p></li>
+      <li class="audience__card"><h3 class="audience__title">MAX</h3><p class="audience__text">Подбор доступен в MAX по тому же сценарию: от описания автомобиля до предложения из каталога магазина.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Единая логика подбора</h3><p class="audience__text">Канал меняется, но каталог, цены, наличие и правила подбора остаются данными магазина.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="section__head">
+      <span class="section__eyebrow">Что умеет бот</span>
+      <h2 class="section__title" id="features-title">От запроса клиента до готовой заявки</h2>
+      <p class="section__text">Бот сохраняет контекст диалога и понимает уточняющие сообщения, поэтому клиенту не нужно каждый раз повторять исходные данные.</p>
+    </div>
+    <ul class="audience audience--two">
+      <li class="audience__card"><h3 class="audience__title">Любой формат запроса</h3><p class="audience__text">Клиент описывает нужную деталь своими словами, указывает артикул, выбирает автомобиль или присылает фотографию СТС.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Подбор по VIN и фото</h3><p class="audience__text">Данные автомобиля с фотографии помогают определить VIN и найти совместимые запчасти. Если фото не читается, бот попросит уточнить информацию.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Предложения магазина</h3><p class="audience__text">Клиент видит подходящие варианты, доступные цены и наличие по данным магазина на ABCP.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Связь с менеджером</h3><p class="audience__text">В любой момент клиент может попросить помощи сотрудника, а менеджер получит уведомление в выбранном мессенджере.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="process-title">
+    <div class="section__head"><span class="section__eyebrow">Сценарий работы</span><h2 class="section__title" id="process-title">Как клиент получает запчасть</h2></div>
+    <ol class="steps steps--three">
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">01</span><h3 class="steps__title">Открывает чат</h3><p class="steps__text">Клиент переходит в виджет на сайте, Telegram или MAX и пишет, какая деталь ему нужна.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">02</span><h3 class="steps__title">Получает подбор</h3><p class="steps__text">Бот уточняет данные, определяет автомобиль и показывает подходящие позиции из каталога магазина.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">03</span><h3 class="steps__title">Оформляет обращение</h3><p class="steps__text">Клиент выбирает деталь, оставляет телефон и оформляет заказ в чате или переходит на сайт. При необходимости подключается менеджер.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="notifications-title">
+    <div class="section__head"><span class="section__eyebrow">Для команды магазина</span><h2 class="section__title" id="notifications-title">Уведомления менеджерам приходят туда, где удобно</h2><p class="section__text">Клиентский бот и канал уведомлений для менеджеров можно использовать независимо друг от друга. Например, клиент общается с ботом в Telegram, а заявка приходит ответственному сотруднику в MAX.</p></div>
+    <ul class="audience audience--two">
+      <li class="audience__card"><h3 class="audience__title">Новые обращения</h3><p class="audience__text">Менеджер узнаёт, когда клиент просит связаться с сотрудником или передаёт диалог оператору.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Готовый подбор</h3><p class="audience__text">В уведомлении можно увидеть завершённый подбор и выбранную клиентом запчасть.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Новый заказ</h3><p class="audience__text">Магазин получает сообщение о заказе и может продолжить работу с клиентом.</p></li>
+      <li class="audience__card"><h3 class="audience__title">Telegram или MAX</h3><p class="audience__text">Выберите канал для команды или подключите его независимо от канала, в котором общается клиент.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="order-title">
+    <div class="section__head"><span class="section__eyebrow">Оформление заказа</span><h2 class="section__title" id="order-title">Два сценария для магазина</h2><p class="section__text">Способ оформления задаётся настройками магазина. В обоих сценариях выбранная клиентом запчасть и результат подбора передаются магазину.</p></div>
+    <ol class="steps steps--three">
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">01</span><h3 class="steps__title">Заказ в чате</h3><p class="steps__text">Если магазин включил этот сценарий, чат-бот сам оформляет заказ в ABCP: запрашивает имя и телефон клиента, передаёт заказ в систему магазина и уведомляет менеджера.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">02</span><h3 class="steps__title">Кнопка «Купить на сайте»</h3><p class="steps__text">Кнопка в чате ведёт на сайт магазина, где покупатель оформляет заказ самостоятельно. Бот также отправляет менеджеру заявку с выбранной запчастью — без повторного подбора.</p></li>
+      <li class="steps__item"><span class="steps__num" aria-hidden="true">03</span><h3 class="steps__title">Заявка менеджеру</h3><p class="steps__text">Заявка отправляется менеджеру даже в сценарии с кнопкой на сайт. Она тарифицируется, потому что клиент выбрал запчасть и подбор состоялся.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="connect-title">
+    <div class="section__head"><span class="section__eyebrow">Подключение</span><h2 class="section__title" id="connect-title">Запустите Telegram и MAX для своего магазина</h2><p class="section__text">В кабинете магазина создайте бота в выбранном мессенджере, добавьте его данные, включите нужный канал и подключите чат для уведомлений менеджеров. После этого передайте клиентам ссылку на бота.</p></div>
+    <p class="section__text">Подробнее о возможностях магазина на ABCP — на странице <a href="/abcp/">интеграции с ABCP</a>. Сравнить варианты подключения можно в разделе <a href="/pricing/">тарифов</a>.</p>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="section__head"><span class="section__eyebrow">Вопросы и ответы</span><h2 class="section__title" id="faq-title">Подбор запчастей в мессенджерах</h2></div>
+    <div class="faq">
+      {% include "partials/faq-sprite.njk" %}
+      <details class="faq__item"><summary class="faq__q">Работает ли подбор в Telegram и MAX так же, как на сайте?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Да. Бот использует ту же логику подбора и каталог магазина, что и виджет на сайте. Меняется только канал общения с клиентом.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Что может отправить клиент?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Описание нужной детали, артикул, данные автомобиля, VIN или фотографию СТС. Бот также понимает уточняющие сообщения в рамках диалога.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Где менеджер получает уведомления?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">В Telegram или MAX — в зависимости от настроек магазина. Клиентский бот и канал уведомлений менеджерам могут быть разными.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Можно ли оформить заказ в чате?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Да, если магазин включил этот сценарий. Чат-бот сам оформляет заказ в ABCP, запрашивая имя и телефон клиента. Если выбран сценарий с кнопкой «Купить на сайте», кнопка ведёт на сайт магазина, а бот отправляет менеджеру заявку с выбранной запчастью. Такая заявка также тарифицируется, поскольку подбор состоялся.</p></div></details>
+      <details class="faq__item"><summary class="faq__q">Точные ли цены и наличие показывает бот?<svg class="faq__gear" aria-hidden="true" focusable="false"><use href="#faq-gear"></use></svg></summary><div class="faq__panel"><p class="faq__a">Бот показывает цены и наличие по данным, доступным магазину. Окончательные цену, наличие и срок поставки подтверждает магазин.</p></div></details>
+    </div>
+  </section>
+
+  <section class="section cta-band" aria-labelledby="cta-title"><div><h2 class="cta-band__title" id="cta-title">Дайте клиентам выбирать удобный канал</h2><p class="cta-band__text">Подключите подбор в Telegram и MAX к магазину на ABCP.</p></div><div class="cta-band__actions"><a class="btn btn--primary" href="https://lk.vin-scan.ru/cabinet/register.html">Попробовать бесплатно</a><a class="btn btn--outline" href="/contacts/">Оставить заявку</a></div></section>
+</main>
