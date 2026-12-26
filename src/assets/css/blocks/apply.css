@@ -121,17 +121,10 @@
 .consent { display: flex; align-items: flex-start; gap: 0.625rem; margin-bottom: 1.25rem; font-size: 0.8125rem; color: var(--text-muted); }
 .consent input { flex: none; width: 18px; height: 18px; margin-top: 0.15rem; accent-color: var(--primary); }
 
-.form__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.form__actions { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
 .form__actions .btn { width: 100%; white-space: normal; }
 .form__actions .btn:disabled { opacity: 0.6; cursor: progress; }
-@media (max-width: 480px) {
-  .form__actions { grid-template-columns: 1fr; }
-  .form__actions [data-submit-method="telegram"] { order: -1; }
-  .form__actions [data-submit-method="email"] { color: var(--primary); background: var(--surface); border-color: var(--border); }
-  .form__actions [data-submit-method="email"]:hover { color: var(--primary-hover); background: var(--brand-50); border-color: var(--primary); }
-  .form__actions [data-submit-method="telegram"] { color: var(--text-inverse); background: var(--primary); }
-  .form__actions [data-submit-method="telegram"]:hover { color: var(--text-inverse); background: var(--primary-hover); }
-}
+
 .form__status { min-height: 1.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
 .form__status.is-ok { color: var(--success); }
 .form__status.is-error { color: var(--danger-strong); }

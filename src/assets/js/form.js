@@ -1,6 +1,6 @@
 // Форма заявки на подключение.
-// Если в data-endpoint указан URL, заявка уходит POST-запросом (JSON).
-// Если пусто, открывается письмо на data-mailto с заполненными полями (работает без бэкенда).
+// Если в data-endpoint указан URL, заявка уходит POST-запросом на Worker.
+// Без настроенного Worker заявка не отправляется; после настройки Worker заявка уходит в Telegram.
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('apply-form');
   if (!form) return;
@@ -17,6 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const otherInput = document.getElementById('channel-other-text');
 
   const isPhoneContact = (value) => /\d/.test(value);
+  const isValidContact = (value) => {
+    const contact = value.trim();
+    if (!contact) return false;
+    if (/^[+\d\s()-]+$/.test(contact)) return contact.replace(/\D/g, '').length >= 11;
+    return contact.length >= 3;
+  };
 
   const getLabels = (contact) => ({
     name: 'Имя',
@@ -82,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncContact = () => {
     if (!contactInput) return;
     const value = contactInput.value.trim();
-    const valid = value.length > 0;
+    const valid = isValidContact(value);
     contactInput.setCustomValidity(valid ? '' : 'Укажите телефон или Telegram');
     contactInput.classList.toggle('is-invalid', value.length > 0 && !valid);
   };
@@ -130,16 +136,14 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = e.submitter;
-    const method = btn && btn.dataset.submitMethod ? btn.dataset.submitMethod : 'email';
-    const telegramWindow = method === 'telegram'
-      ? window.open('https://t.me/VinScan_support', '_blank')
-      : null;
+    const method = btn && btn.dataset.submitMethod ? btn.dataset.submitMethod : 'telegram';
+
     form.classList.add('was-validated');
     syncChannels();
     syncOther();
 
     if (!form.checkValidity()) {
-      if (telegramWindow && !telegramWindow.closed) telegramWindow.close();
+
       form.reportValidity();
       say('Заполните обязательные поля и подтвердите согласие и условия оферты.', false);
       return;
@@ -154,63 +158,31 @@ document.addEventListener('DOMContentLoaded', () => {
     delete data.channel_other; // текст уже внутри data.channel
     delete data.consent;
     delete data.offer;
+
     buttons.forEach((button) => { button.disabled = true; });
 
     try {
-      if (method === 'telegram') {
-        const labels = getLabels(data.contact);
-        const body = Object.keys(labels)
-          .map((k) => {
-            const value = Array.isArray(data[k]) ? data[k].join(', ') : data[k];
-            return labels[k] + ': ' + (value && String(value).trim() ? value : '<не указано>');
-          })
-          .join('\n');
-        let copied = false;
-        try {
-          await navigator.clipboard.writeText(body);
-          copied = true;
-        } catch (err) {
-          const copyField = document.createElement('textarea');
-          copyField.value = body;
-          copyField.setAttribute('readonly', '');
-          copyField.className = 'visually-hidden';
-          document.body.appendChild(copyField);
-          copyField.select();
-          copied = document.execCommand('copy');
-          copyField.remove();
-        }
-        if (telegramWindow) telegramWindow.location.href = 'https://t.me/VinScan_support';
-        say(copied
-          ? 'Заявка скопирована. В чате Telegram ВСТАВЬТЕ её в поле сообщения и нажмите «Отправить».'
-          : 'Telegram открылся, но скопировать заявку не удалось. Вернитесь к форме, скопируйте данные и вставьте их в поле сообщения.', copied, copied ? 'ВСТАВЬТЕ' : '');
-      } else if (form.dataset.endpoint) {
+      if (form.dataset.endpoint) {
+        data.page = window.location.href;
+        data.company_hp = form.elements.company_hp?.value || '';
         const res = await fetch(form.dataset.endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify(data)
         });
-        if (!res.ok) throw new Error(String(res.status));
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.ok !== true) throw new Error(String(res.status));
         form.reset();
         form.classList.remove('was-validated');
         syncChannels();
         syncOther(); // reset не шлёт change, поэтому прячем поле вручную
         say('Спасибо! Ответим в течение одного рабочего дня.', true);
       } else {
-        const labels = getLabels(data.contact);
-        const body = Object.keys(labels)
-          .map((k) => {
-            const value = Array.isArray(data[k]) ? data[k].join(', ') : data[k];
-            return labels[k] + ': ' + (value && String(value).trim() ? value : '<не указано>');
-          })
-          .join('\n');
-        window.location.href = 'mailto:' + form.dataset.mailto +
-          '?subject=' + encodeURIComponent('Заявка на подключение Vin-Scan') +
-          '&body=' + encodeURIComponent(body);
-        say('Открыли письмо с вашими данными. Если почта не открылась, напишите на ' + form.dataset.mailto + '.', true);
+        throw new Error('endpoint_not_configured');
       }
-      if (window.ym) window.ym(113576256, 'reachGoal', 'pilot_form_submit', { pack: data.pack || '' });
+      if (window.ym) window.ym(113576256, 'reachGoal', 'form_submit', { pack: data.pack || '' });
     } catch (err) {
-      say('Не удалось отправить заявку. Напишите нам на почту или в Telegram.', false);
+      say('Не удалось отправить заявку. Позвоните +7 (979) 005-35-59 или напишите на contact@vin-scan.ru.', false);
     } finally {
       buttons.forEach((button) => { button.disabled = false; });
     }

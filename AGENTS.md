@@ -115,16 +115,16 @@ flowchart TD
     User[Клиент заполняет форму] --> Valid{Валидация<br>на клиенте}
     Valid -->|Ошибка| ShowError[Показать ошибку]
     Valid -->|ОК| Check{data-endpoint<br>задан?}
-    Check -->|Да| POST[POST JSON на endpoint]
-    Check -->|Нет| Mailto[Открыть mailto<br>с заполненными полями]
+    Check -->|Да| POST[POST text/plain JSON на Worker]
+    Check -->|Нет| Config[Показать контакты для связи]
     POST -->|Успех| Reset[Сброс формы, спасибо]
     POST -->|Ошибка| ErrorMsg[Показать ошибку]
-    Mailto --> Success[Сообщение: письмо открыто]
-    POST --> Metrika[ym reachGoal: pilot_form_submit]
+    Config --> Success[Сообщение об ошибке и резервные контакты]
+    POST --> Metrika[ym reachGoal: form_submit]
 ```
 
-- `data-endpoint` — если указан, заявка уходит POST-запросом (JSON). Сейчас **пустой** — форма открывает email.
-- `data-mailto` — `contact@vin-scan.ru` (запасной вариант).
+- `data-endpoint` — если указан, заявка уходит POST-запросом на Cloudflare Worker с `Content-Type: text/plain;charset=UTF-8`; успех проверяется по `response.ok` и `{"ok":true}`. Пока адрес Worker не настроен, поле остаётся пустым и форма открывает email.
+- `data-mailto` — сохранён для совместимости; после подключения Worker заявка отправляется только в Telegram.
 
 ### Яндекс.Метрика (data flow)
 
@@ -190,7 +190,7 @@ flowchart TD
 - **Производительность:** `requestAnimationFrame` для scroll-событий, IntersectionObserver для видимости, пассивные слушатели.
 - **Обработка ошибок:** try/catch с тихим fallback (не ломать страницу), `finally` для снятия блокировки кнопки.
 - **localStorage:** чтение/запись обёрнуты в try/catch (может быть недоступно).
-- **Метрика:** вызов `window.ym()` через глобальную функцию. Отложенная загрузка через `requestIdleCallback`.
+- Метрика: вызов `window.ym()` через глобальную функцию. Отложенная загрузка через `requestIdleCallback`. Успешная отправка формы вызывает цель `form_submit`.
 
 ### Куда добавлять новый функционал
 
@@ -215,7 +215,7 @@ flowchart TD
 1. **Не добавлять `site/` в пути HTML** — на проде такого пути нет.
 2. **Не использовать inline-стили и `<style>`** — CI отклонит сборку.
 3. **Флаг `--delete` в деплое** — удаляет из бакета всё, чего нет в `site/`. Любые файлы, загруженные вручную в бакет, нужно хранить внутри `site/` или убрать флаг.
-4. **`data-endpoint` в форме пустой** — заявки уходят на email. Если появится бэкенд, нужно указать URL.
+4. **`data-endpoint` в форме пустой до настройки Worker** — заявки уходят на email. После создания Cloudflare Worker нужно указать его URL в `data-endpoint` и создать цель Метрики `form_submit`.
 5. **Все изображения — WebP** (кроме логотипов SVG/PNG и аватара PNG). Ширина до 480px для партнёрских логотипов.
 6. **Файлы `demo/` не деплоятся** — не размещать там критичный контент.
 7. **Брейкпоинты 1180, 900, 640, 480** — строго по ним. Новые только с согласованием.

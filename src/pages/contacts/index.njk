@@ -99,7 +99,11 @@ jsonld: |
 
   </div>
 
-  <form class="form" id="apply-form" novalidate autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-endpoint="" data-mailto="contact@vin-scan.ru">
+  <form class="form" id="apply-form" novalidate autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-endpoint="https://vin-scan-leads.nemcev100497.workers.dev" data-mailto="contact@vin-scan.ru">
+    <div class="visually-hidden" aria-hidden="true">
+      <label for="f-company-hp">Компания</label>
+      <input id="f-company-hp" name="company_hp" type="text" tabindex="-1" autocomplete="off">
+    </div>
     <div class="form__row">
       <div class="field">
         <label for="f-name">Имя</label>
@@ -193,9 +197,8 @@ jsonld: |
       </span>
     </div>
 
-    <div class="form__actions" aria-label="Способы отправки заявки">
-      <button class="btn btn--primary" type="submit" data-submit-method="email">Отправить в почту</button>
-      <button class="btn btn--outline" type="submit" data-submit-method="telegram">Отправить в Telegram</button>
+    <div class="form__actions" aria-label="Отправка заявки">
+      <button class="btn btn--primary" type="submit" data-submit-method="telegram">Отправить заявку</button>
     </div>
     <p class="form__status" role="status" aria-live="polite"></p>
   </form>
